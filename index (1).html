@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🇯🇵 1월 일본여행 일본어 오디오 학습장</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --surface: #f1f5f9;
+      --border: #dce3ec;
+      --text: #111827;
+      --muted: #5b6472;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --primary-fg: #ffffff;
+      --accent: #ea580c;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --surface: #283548;
+        --border: #334155;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --primary: #3b82f6;
+        --primary-soft: #1e3a5f;
+        --primary-fg: #ffffff;
+        --accent: #fb923c;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px 16px 40px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 20px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    h1 { margin: 10px 0 6px; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+    .sub { margin: 0; font-size: 14px; color: var(--muted); }
+    .quick-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .big-card {
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px; text-decoration: none; color: inherit; transition: border-color 0.15s, transform 0.15s;
+    }
+    .big-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .big-card.primary { border-color: var(--primary); background: var(--primary-soft); }
+    .card-icon { font-size: 26px; line-height: 1; }
+    .card-title { font-size: 16px; font-weight: 800; margin: 4px 0 2px; }
+    .card-desc { font-size: 13px; color: var(--muted); margin: 0; }
+    .card-cta { font-size: 13px; font-weight: 700; color: var(--primary); }
+    .sec-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    h2 { margin: 0; font-size: 16px; font-weight: 800; }
+    .count { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .lesson-list { display: flex; flex-direction: column; gap: 10px; }
+    .lesson-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px 18px; text-decoration: none; color: inherit; transition: border-color 0.15s;
+    }
+    .lesson-item:hover { border-color: var(--primary); }
+    .day-badge {
+      font-size: 12px; font-weight: 800; padding: 4px 9px; border-radius: 8px;
+      background: var(--primary); color: var(--primary-fg); flex-shrink: 0;
+    }
+    .lesson-info { flex: 1; min-width: 0; }
+    .lesson-title { font-size: 15px; font-weight: 700; }
+    .lesson-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .arrow { font-size: 16px; font-weight: 700; color: var(--primary); flex-shrink: 0; }
+    .tip {
+      background: var(--surface); border-radius: 12px; padding: 14px 16px;
+      font-size: 13px; color: var(--muted);
+    }
+    .tip strong { color: var(--text); }
+    @media (max-width: 560px) {
+      .quick-grid { grid-template-columns: 1fr; }
+      h1 { font-size: 21px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <span class="tag">2027.01.20 일본여행 D-56 프로젝트</span>
+      <h1>🇯🇵 일본어 클릭 발음 학습장</h1>
+      <p class="sub">현지 식당 막힘없는 주문 &amp; 거리·메뉴판 읽기 마스터! 모든 글자를 클릭하면 일본어 발음이 바로 재생됩니다.</p>
+    </header>
+
+    <section class="quick-grid">
+      <a class="big-card primary" href="./cards.html">
+        <div>
+          <div class="card-icon">🔊</div>
+          <div class="card-title">전체 누적 발음 카드</div>
+          <p class="card-desc">식당 주문 풀코스, 점원 필수 멘트, 헷갈리는 가타카나, 간판·메뉴 한자 올인원</p>
+        </div>
+        <div class="card-cta">바로 듣고 연습하기 →</div>
+      </a>
+
+      <a class="big-card" href="./roadmap.html">
+        <div>
+          <div class="card-icon">🗓️</div>
+          <div class="card-title">8주 학습 로드맵</div>
+          <p class="card-desc">하루 30분~1시간 듀오링고 병행 루틴 &amp; 주차별 체크리스트</p>
+        </div>
+        <div class="card-cta">진도 체크하기 →</div>
+      </a>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <h2>📚 일일 오디오 레슨</h2>
+        <span class="count">매일 업데이트</span>
+      </div>
+      <div class="lesson-list">
+        <a class="lesson-item" href="./day02.html">
+          <span class="day-badge">DAY 2</span>
+          <div class="lesson-info">
+            <div class="lesson-title">가타카나 6글자 + 가게 표지판 + 계산하기</div>
+            <div class="lesson-meta">ビ·ル·ニ·ュ·サ·ダ / 入口·出口·満席·会計 / 계산 &amp; 인사 + 셀프 퀴즈</div>
+          </div>
+          <span class="arrow">→</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="tip">
+      <strong>💡 모바일 꿀팁:</strong> 브라우저 메뉴에서 <strong>「홈 화면에 추가」</strong>를 눌러두면 앱처럼 1터치로 바로 열어 공부할 수 있습니다. 친구에게 이 주소만 보내면 함께 공부할 수 있어요!
+    </div>
+  </div>
+</body>
+</html>

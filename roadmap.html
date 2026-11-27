@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>8주 학습 로드맵 — 일본여행 일본어</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --surface: #f1f5f9;
+      --border: #dce3ec;
+      --text: #111827;
+      --muted: #5b6472;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --surface: #283548;
+        --border: #334155;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --primary: #3b82f6;
+        --primary-soft: #1e3a5f;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 16px 16px 40px; background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      line-height: 1.55; -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 6px; width: fit-content;
+      font-size: 13px; font-weight: 700; color: var(--primary); text-decoration: none;
+      padding: 6px 10px; border-radius: 8px; background: var(--card); border: 1px solid var(--border);
+    }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+    h1 { margin: 0 0 6px; font-size: 20px; font-weight: 800; }
+    h2 { margin: 0 0 10px; font-size: 15px; font-weight: 800; color: var(--primary); }
+    .sub { margin: 0; font-size: 13px; color: var(--muted); }
+    .week-list { display: flex; flex-direction: column; gap: 10px; }
+    .week-card {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+    }
+    .week-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; }
+    .week-title { font-size: 15px; font-weight: 800; }
+    .week-date { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .check-row { display: flex; align-items: flex-start; gap: 8px; margin-top: 6px; font-size: 13px; cursor: pointer; }
+    .check-row input { margin-top: 3px; accent-color: var(--primary); width: 16px; height: 16px; cursor: pointer; }
+    .checked { text-decoration: line-through; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back-link" href="./index.html">← 홈으로</a>
+
+    <header class="panel">
+      <h1>🗓️ 1월 20일 일본여행 8주(56일) 로드맵</h1>
+      <p class="sub">체크박스를 누르면 내 기기에 진행 상황이 자동 저장됩니다. (하루 30분~1시간: 듀오링고 + 오디오 레슨 병행)</p>
+    </header>
+
+    <section class="panel">
+      <h2>주차별 체크리스트</h2>
+      <div id="weeks" class="week-list"></div>
+    </section>
+  </div>
+
+  <script>
+    const WEEKS = [
+      { id: "w1", title: "1주차: 가타카나 1단계 + 식당 입장·기본 주문", date: "11/25 ~ 12/1", tasks: ["헷갈리는 가타카나 쌍 정복 (シ/ツ, ソ/ン, ク/ワ/ウ)", "가게 문 앞 필수 표지판 15개 (営業中, 準備中, 入口/出口, 満席 등)", "식당 입장~주문~계산 기본 문장 (二人です / お会計お願いします)"] },
+      { id: "w2", title: "2주차: 가타카나 1초 읽기 완성 + 카페·편의점·라멘", date: "12/2 ~ 12/8", tasks: ["카페/패스트푸드/라멘 메뉴 가타카나 즉시 읽기", "점원 필수 멘트 10개 귀 뚫기 (봉투, 데우기, 매장/포장)", "가게 안내 표지판 추가 15개 (税込/税抜, 禁煙, 会計 등)"] },
+      { id: "w3", title: "3주차: 식당 메뉴판 핵심 한자 + 개수·인원 세기", date: "12/9 ~ 12/15", tasks: ["고기/해산물/조리법 한자 30개 (牛/豚/鶏/魚, 焼/揚/煮/蒸/生)", "개수 세기: ひとつ~いつつ, ~杯, ~人 마스터", "복수 메뉴 조합 주문 막힘없이 말하기"] },
+      { id: "w4", title: "4주차: 로컬 식당·이자카야 자유 주문 & 요청", date: "12/16 ~ 12/22", tasks: ["식사 옵션 한자 20개 (定食, 丼, 大盛/並/少なめ, 辛口)", "추천 묻기 / 재료 빼기(~抜きで) / 물·앞접시 / 추가 주문", "이자카야·돈카츠·규동집 풀코스 상황극"] },
+      { id: "w5", title: "5주차: 교통·거리 표지판 독해 + 기초 문법 3종", date: "12/23 ~ 12/29", tasks: ["역·거리 표지판 25개 (改札, 乗換, 急行/各駅停車, 立入禁止)", "필수 문법 3종: ~たい / ~てください / ~てもいいですか"] },
+      { id: "w6", title: "6주차: 쇼핑 표지판 + 식당 돌발 상황 대처", date: "12/30 ~ 1/5", tasks: ["쇼핑/할인 표지판 15개 (免税, 割引, 半額, 限定, 現金のみ)", "돌발 상황극: 웨이팅, 품절, 알레르기, 카드/현금 확인"] },
+      { id: "w7", title: "7주차: 실제 일본 메뉴판·간판 실전 독해", date: "1/6 ~ 1/12", tasks: ["실제 일본 라멘집·이자카야 메뉴판 즉석 해석", "가고 싶은 일본 가게 3~5곳 메뉴 예습"] },
+      { id: "w8", title: "8주차: 최종 풀코스 리허설 & 출발!", date: "1/13 ~ 1/20", tasks: ["공항 → 지하철 → 호텔 → 라멘집 → 이자카야 풀코스 리허설", "자주 틀린 표현 복습 후 1/20 출발 ✈️"] }
+    ];
+
+    const STORAGE_KEY = "japan_study_roadmap_v1";
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+
+    function render() {
+      const container = document.getElementById("weeks");
+      container.innerHTML = "";
+      WEEKS.forEach(w => {
+        const card = document.createElement("div");
+        card.className = "week-card";
+        card.innerHTML = `<div class="week-head"><span class="week-title">${w.title}</span><span class="week-date">${w.date}</span></div>`;
+        w.tasks.forEach((t, idx) => {
+          const key = `${w.id}_${idx}`;
+          const label = document.createElement("label");
+          label.className = "check-row";
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.checked = !!saved[key];
+          const span = document.createElement("span");
+          span.textContent = t;
+          if (cb.checked) span.className = "checked";
+          cb.addEventListener("change", () => {
+            saved[key] = cb.checked;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+            span.className = cb.checked ? "checked" : "";
+          });
+          label.append(cb, span);
+          card.appendChild(label);
+        });
+        container.appendChild(card);
+      });
+    }
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>전체 누적 발음 카드 — 일본여행 일본어</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --surface: #f1f5f9;
+      --border: #dce3ec;
+      --text: #111827;
+      --muted: #5b6472;
+      --primary: #2563eb;
+      --primary-fg: #ffffff;
+      --link: #1d4ed8;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --surface: #283548;
+        --border: #334155;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --primary: #3b82f6;
+        --primary-fg: #ffffff;
+        --link: #60a5fa;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 880px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 13px; font-weight: 700; color: var(--primary); text-decoration: none;
+      padding: 6px 10px; border-radius: 8px; background: var(--card); border: 1px solid var(--border);
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .top-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    h1 { margin: 0; font-size: 20px; font-weight: 800; }
+    .sub { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+    .badge {
+      font-size: 12px; padding: 4px 10px; border-radius: 999px;
+      background: var(--surface); color: var(--muted); font-weight: 600;
+    }
+    .controls {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border);
+    }
+    .speed-group { display: flex; align-items: center; gap: 6px; margin-left: auto; font-size: 12px; color: var(--muted); }
+    button {
+      font-family: inherit; font-size: 12px; font-weight: 600;
+      padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); cursor: pointer; transition: all 0.15s;
+    }
+    button.active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab-btn { font-size: 13px; padding: 8px 14px; background: var(--card); }
+    .sec-title { font-size: 13px; font-weight: 700; color: var(--muted); margin: 0 0 10px 4px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 10px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+      cursor: pointer; user-select: none; transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .card:hover { border-color: var(--primary); }
+    .card.playing { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary); }
+    .ja { font-size: 17px; font-weight: 700; line-height: 1.35; word-break: keep-all; }
+    .hira { font-size: 13px; font-weight: 600; color: var(--primary); margin-top: 3px; }
+    .meta { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .actions { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
+    .play-pill {
+      font-size: 12px; font-weight: 600; padding: 4px 9px; border-radius: 7px;
+      background: var(--surface); color: var(--text);
+    }
+    .ext-link { font-size: 12px; color: var(--link); text-decoration: none; font-weight: 600; }
+    .ext-link:hover { text-decoration: underline; }
+    @media (max-width: 520px) {
+      body { padding: 12px; }
+      .speed-group { margin-left: 0; width: 100%; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="back-link" href="./index.html">← 홈으로</a>
+      <span id="voice-status" class="badge">🔊 음성 확인 중...</span>
+    </div>
+
+    <header class="panel">
+      <div class="top-row">
+        <div>
+          <h1>🔊 클릭해서 듣는 일본여행 발음 카드</h1>
+          <p class="sub">카드를 누르면 일본어 발음이 바로 재생됩니다. 각 카드의 <strong>파파고 ↗</strong>로도 바로 확인할 수 있어요.</p>
+        </div>
+      </div>
+      <div class="controls">
+        <button id="toggle-hiragana" class="active" type="button">히라가나 보기: ON</button>
+        <button id="toggle-ko" class="active" type="button">한글 발음 보기: ON</button>
+        <div class="speed-group">
+          <span>속도:</span>
+          <button data-rate="0.7" class="rate-btn" type="button">천천히 (0.7x)</button>
+          <button data-rate="1.0" class="rate-btn active" type="button">보통 (1.0x)</button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="tabs" id="tabs">
+      <button data-tab="day12" class="tab-btn active" type="button">🔥 Day 1~2 복습</button>
+      <button data-tab="restaurant" class="tab-btn" type="button">🍜 식당 주문 풀코스</button>
+      <button data-tab="staff" class="tab-btn" type="button">👂 점원 필수 멘트</button>
+      <button data-tab="katakana" class="tab-btn" type="button">🔤 헷갈리는 가타카나</button>
+      <button data-tab="signs" class="tab-btn" type="button">🏮 간판·메뉴 한자</button>
+    </nav>
+
+    <main id="content" style="display:flex;flex-direction:column;gap:20px;"></main>
+  </div>
+
+  <script>
+    const DATA = {
+      day12: [
+        {
+          section: "Day 1~2 핵심 가타카나 단어",
+          items: [
+            { ja: "アイスコーヒー", hira: "あいすこーひー", ko: "아이스코오히이", mean: "아이스커피" },
+            { ja: "コース", hira: "こーす", ko: "코오스", mean: "코스 (코스 요리)" },
+            { ja: "ラーメン", hira: "らーめん", ko: "라아멘", mean: "라멘" },
+            { ja: "ビール", hira: "びーる", ko: "비이루", mean: "맥주" },
+            { ja: "生ビール", hira: "なまびーる", ko: "나마비이루", mean: "생맥주" },
+            { ja: "メニュー", hira: "めにゅー", ko: "메뉴우", mean: "메뉴(판)" },
+            { ja: "サラダ", hira: "さらだ", ko: "사라다", mean: "샐러드" }
+          ]
+        },
+        {
+          section: "Day 1~2 핵심 식당 회화",
+          items: [
+            { ja: "一人です", hira: "ひとりです", ko: "히토리데스", mean: "1명입니다" },
+            { ja: "二人です", hira: "ふたりです", ko: "후타리데스", mean: "2명입니다" },
+            { ja: "三人です", hira: "さんにんです", ko: "산닌데스", mean: "3명입니다" },
+            { ja: "これを一つお願いします", hira: "これをひとつおねがいします", ko: "코레오 히토츠 오네가이시마스", mean: "이거 하나 부탁합니다" },
+            { ja: "ラーメン二つとアイスコーヒー一つお願いします", hira: "らーめんふたつとあいすこーひーひとつおねがいします", ko: "라아멘 후타츠토 아이스코오히이 히토츠 오네가이시마스", mean: "라멘 2개랑 아이스커피 1개 부탁합니다" },
+            { ja: "メニューをお願いします", hira: "めにゅーをおねがいします", ko: "메뉴우오 오네가이시마스", mean: "메뉴판 부탁합니다" },
+            { ja: "すみません、お会計お願いします", hira: "すみません、おかいけいおねがいします", ko: "스미마센, 오카이케이 오네가이시마스", mean: "저기요, 계산 부탁합니다" },
+            { ja: "ごちそうさまでした", hira: "ごちそうさまでした", ko: "고치소우사마데시타", mean: "잘 먹었습니다!" }
+          ]
+        }
+      ],
+      restaurant: [
+        {
+          section: "① 입장 & 자리 안내",
+          items: [
+            { ja: "二人です", hira: "ふたりです", ko: "후타리데스", mean: "2명입니다" },
+            { ja: "いいえ、していません", hira: "いいえ、していません", ko: "이이에, 시테이마센", mean: "(예약?) 아니요, 안 했습니다" },
+            { ja: "どのくらい待ちますか？", hira: "どのくらいまちますか？", ko: "도노쿠라이 마치마스카?", mean: "얼마나 기다리나요?" }
+          ]
+        },
+        {
+          section: "② 추천 묻기 & 주문·요청",
+          items: [
+            { ja: "すみません！", hira: "すみません！", ko: "스미마센!", mean: "저기요!" },
+            { ja: "おすすめは何ですか？", hira: "おすすめはなんですか？", ko: "오스스메와 난데스카?", mean: "추천 메뉴가 뭔가요?" },
+            { ja: "これを一つお願いします", hira: "これをひとつおねがいします", ko: "코레오 히토츠 오네가이시마스", mean: "이거 하나 부탁합니다" },
+            { ja: "生ビールを二杯ください", hira: "なまびーるをにはいください", ko: "나마비이루오 니하이 쿠다사이", mean: "생맥주 두 잔 주세요" },
+            { ja: "ネギ抜きでお願いします", hira: "ねぎぬきでおねがいします", ko: "네기 누키데 오네가이시마스", mean: "파 빼고 부탁합니다" },
+            { ja: "お水をください", hira: "おみずをください", ko: "오미즈오 쿠다사이", mean: "물 주세요" },
+            { ja: "取り皿をください", hira: "とりざらをください", ko: "토리자라오 쿠다사이", mean: "앞접시 주세요" },
+            { ja: "持ち帰りできますか？", hira: "もちかえりできますか？", ko: "모치카에리 데키마스카?", mean: "포장 가능한가요?" }
+          ]
+        },
+        {
+          section: "③ 계산하기",
+          items: [
+            { ja: "お会計お願いします", hira: "おかいけいおねがいします", ko: "오카이케이 오네가이시마스", mean: "계산 부탁합니다" },
+            { ja: "カードは使えますか？", hira: "かーどはつかえますか？", ko: "카아도와 츠카에마스카?", mean: "카드 쓸 수 있나요?" },
+            { ja: "別々でお願いします", hira: "べつべつでおねがいします", ko: "베츠베츠데 오네가이시마스", mean: "따로 계산해 주세요" },
+            { ja: "ごちそうさまでした", hira: "ごちそうさまでした", ko: "고치소우사마데시타", mean: "잘 먹었습니다!" }
+          ]
+        }
+      ],
+      staff: [
+        {
+          section: "식당·카페·편의점 직원이 나한테 물어보는 말 (귀 뚫기!)",
+          items: [
+            { ja: "いらっしゃいませ！何名様ですか？", hira: "いらっしゃいませ！なんめいさまですか？", ko: "이랏샤이마세! 난메이사마데스카?", mean: "어서 오세요! 몇 분이세요?" },
+            { ja: "ご予約はされていますか？", hira: "ごよやくはされていますか？", ko: "고요야쿠와 사레테이마스카?", mean: "예약하셨나요?" },
+            { ja: "ご注文はお決まりですか？", hira: "ごちゅうもんはおきまりですか？", ko: "고츄몬와 오키마리데스카?", mean: "주문 정하셨나요?" },
+            { ja: "ご注文は以上でよろしいですか？", hira: "ごちゅうもんはいじょうでよろしいですか？", ko: "고츄몬와 이죠우데 요로시이데스카?", mean: "주문은 이상으로 괜찮으신가요?" },
+            { ja: "こちらでお召し上がりですか？", hira: "こちらでおめしあがりですか？", ko: "코치라데 오메시아가리데스카?", mean: "매장에서 드시나요?" },
+            { ja: "袋はお付けしますか？", hira: "ふくろはおつけしますか？", ko: "후쿠로와 오츠케시마스카?", mean: "(편의점) 봉투 드릴까요?" },
+            { ja: "温めますか？", hira: "あたためますか？", ko: "아타타메마스카?", mean: "(편의점) 데워 드릴까요?" }
+          ]
+        }
+      ],
+      katakana: [
+        {
+          section: "シ(し) vs ツ(つ) / ソ(そ) vs ン(ん)",
+          items: [
+            { ja: "ソース", hira: "そーす", ko: "소오스", mean: "소스" },
+            { ja: "ソフトクリーム", hira: "そふとくりーむ", ko: "소후토쿠리이무", mean: "소프트크림" },
+            { ja: "カツ丼", hira: "かつどん", ko: "카츠동", mean: "돈카츠 덮밥" },
+            { ja: "パン", hira: "ぱん", ko: "팡", mean: "빵" },
+            { ja: "シーザーサラダ", hira: "しーざーさらだ", ko: "시이자아 사라다", mean: "시저 샐러드" }
+          ]
+        },
+        {
+          section: "ク(く)·ケ(け)·タ(た) / ウ(う)·ワ(わ) / コ(こ)·ユ(ゆ)·ヨ(よ)",
+          items: [
+            { ja: "クリーム", hira: "くりーむ", ko: "쿠리이무", mean: "크림" },
+            { ja: "ケーキ", hira: "けーき", ko: "케에키", mean: "케이크" },
+            { ja: "パスタ", hira: "ぱすた", ko: "파스타", mean: "파스타" },
+            { ja: "ウーロン茶", hira: "うーろんちゃ", ko: "우우론챠", mean: "우롱차" },
+            { ja: "ワイン", hira: "わいん", ko: "와인", mean: "와인" },
+            { ja: "コーラ", hira: "こーら", ko: "코오라", mean: "콜라" },
+            { ja: "ヨーグルト", hira: "よーぐると", ko: "요오구루토", mean: "요거트" }
+          ]
+        }
+      ],
+      signs: [
+        {
+          section: "가게 문 앞 & 실내 표지판",
+          items: [
+            { ja: "営業中", hira: "えいぎょうちゅう", ko: "에이교우츄", mean: "영업 중" },
+            { ja: "準備中", hira: "じゅんびちゅう", ko: "쥰비츄", mean: "준비 중 (브레이크타임)" },
+            { ja: "満席", hira: "まんせき", ko: "만세키", mean: "만석" },
+            { ja: "入口", hira: "いりぐち", ko: "이리구치", mean: "입구" },
+            { ja: "出口", hira: "でぐち", ko: "데구치", mean: "출구" },
+            { ja: "会計", hira: "かいけい", ko: "카이케이", mean: "계산 / 계산대" },
+            { ja: "禁煙", hira: "きんえん", ko: "킨엔", mean: "금연" },
+            { ja: "税込", hira: "ぜいこみ", ko: "제이코미", mean: "세금 포함" },
+            { ja: "現金のみ", hira: "げんきんのみ", ko: "겡킨노미", mean: "현금만 가능" },
+            { ja: "お手洗い", hira: "おてあらい", ko: "오테아라이", mean: "화장실" }
+          ]
+        },
+        {
+          section: "식당 메뉴판 핵심 한자",
+          items: [
+            { ja: "定食", hira: "ていしょく", ko: "테이쇼쿠", mean: "정식 (백반)" },
+            { ja: "大盛", hira: "おおもり", ko: "오오모리", mean: "곱빼기 (대)" },
+            { ja: "並", hira: "なみ", ko: "나미", mean: "보통 사이즈" },
+            { ja: "少なめ", hira: "すくなめ", ko: "스쿠나메", mean: "적게" },
+            { ja: "牛", hira: "ぎゅう", ko: "규 / 우시", mean: "소고기" },
+            { ja: "豚", hira: "ぶた", ko: "부타 / 톤", mean: "돼지고기" },
+            { ja: "鶏", hira: "とり", ko: "토리", mean: "닭고기" },
+            { ja: "焼き", hira: "やき", ko: "야키", mean: "구이" },
+            { ja: "揚げ", hira: "あげ", ko: "아게", mean: "튀김" },
+            { ja: "売切", hira: "うりきれ", ko: "우리키레", mean: "품절" }
+          ]
+        }
+      ]
+    };
+
+    let currentTab = "day12";
+    let showHiragana = true;
+    let showKo = true;
+    let speechRate = 1.0;
+    let jaVoice = null;
+    let activeCardEl = null;
+
+    function loadVoices() {
+      const statusEl = document.getElementById("voice-status");
+      if (!("speechSynthesis" in window)) {
+        statusEl.textContent = "음성 미지원 (파파고 ↗ 사용)";
+        return;
+      }
+      const voices = window.speechSynthesis.getVoices();
+      jaVoice = voices.find(v => v.lang === "ja-JP") || voices.find(v => v.lang && v.lang.toLowerCase().startsWith("ja")) || null;
+      statusEl.textContent = jaVoice ? "🔊 일본어 음성 준비됨" : "🔊 클릭 시 일본어 재생";
+    }
+    if ("speechSynthesis" in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    } else {
+      loadVoices();
+    }
+
+    function speakJapanese(text, cardEl) {
+      if (activeCardEl) activeCardEl.classList.remove("playing");
+      activeCardEl = cardEl;
+      cardEl.classList.add("playing");
+
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "ja-JP";
+        u.rate = speechRate;
+        if (jaVoice) u.voice = jaVoice;
+        u.onend = () => cardEl.classList.remove("playing");
+        u.onerror = () => cardEl.classList.remove("playing");
+        window.speechSynthesis.speak(u);
+      } else {
+        window.open(`https://papago.naver.com/?sk=ja&tk=ko&st=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+        setTimeout(() => cardEl.classList.remove("playing"), 600);
+      }
+    }
+
+    function render() {
+      const container = document.getElementById("content");
+      container.innerHTML = "";
+      (DATA[currentTab] || []).forEach(sec => {
+        const secEl = document.createElement("section");
+        const title = document.createElement("h2");
+        title.className = "sec-title";
+        title.textContent = sec.section;
+        secEl.appendChild(title);
+
+        const grid = document.createElement("div");
+        grid.className = "grid";
+
+        sec.items.forEach(item => {
+          const card = document.createElement("div");
+          card.className = "card";
+          card.addEventListener("click", () => speakJapanese(item.ja, card));
+
+          const left = document.createElement("div");
+          left.innerHTML = `
+            <div class="ja">${item.ja}</div>
+            ${showHiragana ? `<div class="hira">${item.hira}</div>` : ""}
+            <div class="meta">${showKo ? `${item.mean} · ${item.ko}` : item.mean}</div>
+          `;
+
+          const actions = document.createElement("div");
+          actions.className = "actions";
+          const pill = document.createElement("span");
+          pill.className = "play-pill";
+          pill.textContent = "🔊 듣기";
+
+          const link = document.createElement("a");
+          link.className = "ext-link";
+          link.href = `https://papago.naver.com/?sk=ja&tk=ko&st=${encodeURIComponent(item.ja)}`;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = "파파고 ↗";
+          link.addEventListener("click", e => e.stopPropagation());
+
+          actions.append(pill, link);
+          card.append(left, actions);
+          grid.appendChild(card);
+        });
+        secEl.appendChild(grid);
+        container.appendChild(secEl);
+      });
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentTab = btn.dataset.tab;
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === currentTab));
+        render();
+      });
+    });
+
+    document.getElementById("toggle-hiragana").addEventListener("click", e => {
+      showHiragana = !showHiragana;
+      e.target.textContent = `히라가나 보기: ${showHiragana ? "ON" : "OFF"}`;
+      e.target.classList.toggle("active", showHiragana);
+      render();
+    });
+
+    document.getElementById("toggle-ko").addEventListener("click", e => {
+      showKo = !showKo;
+      e.target.textContent = `한글 발음 보기: ${showKo ? "ON" : "OFF"}`;
+      e.target.classList.toggle("active", showKo);
+      render();
+    });
+
+    document.querySelectorAll(".rate-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        speechRate = parseFloat(btn.dataset.rate);
+        document.querySelectorAll(".rate-btn").forEach(b => b.classList.toggle("active", parseFloat(b.dataset.rate) === speechRate));
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>
