@@ -124,7 +124,7 @@
     </header>
 
     <nav class="tabs" id="tabs">
-      <button data-tab="day12" class="tab-btn active" type="button">🔥 Day 1~3 복습</button>
+      <button data-tab="day12" class="tab-btn active" type="button">🔥 Day 1~4 복습</button>
       <button data-tab="restaurant" class="tab-btn" type="button">🍜 식당 주문 풀코스</button>
       <button data-tab="staff" class="tab-btn" type="button">👂 점원 필수 멘트</button>
       <button data-tab="katakana" class="tab-btn" type="button">🔤 헷갈리는 가타카나</button>
@@ -138,7 +138,7 @@
     const DATA = {
       day12: [
         {
-          section: "Day 1~3 핵심 가타카나 단어",
+          section: "Day 1~4 핵심 가타카나 단어",
           items: [
             { ja: "アイスコーヒー", hira: "あいすこーひー", ko: "아이스코오히이", mean: "아이스커피" },
             { ja: "コース", hira: "こーす", ko: "코오스", mean: "코스 (코스 요리)" },
@@ -150,11 +150,15 @@
             { ja: "ソース", hira: "そーす", ko: "소오스", mean: "소스 (Day 3)" },
             { ja: "ソフトクリーム", hira: "そふとくりーむ", ko: "소후토쿠리이무", mean: "소프트크림 (Day 3)" },
             { ja: "カツ丼", hira: "かつどん", ko: "카츠동", mean: "돈카츠 덮밥 (Day 3)" },
-            { ja: "トマト", hira: "とまと", ko: "토마토", mean: "토마토 (Day 3)" }
+            { ja: "トマト", hira: "とまと", ko: "토마토", mean: "토마토 (Day 3)" },
+            { ja: "クリームパスタ", hira: "くりーむぱすた", ko: "쿠리이무 파스타", mean: "크림 파스타 (Day 4)" },
+            { ja: "ケーキ", hira: "けーき", ko: "케에키", mean: "케이크 (Day 4)" },
+            { ja: "ウーロン茶", hira: "うーろんちゃ", ko: "우우론챠", mean: "우롱차 (Day 4)" },
+            { ja: "ワイン", hira: "わいん", ko: "와인", mean: "와인 (Day 4)" }
           ]
         },
         {
-          section: "Day 1~3 핵심 식당·편의점 회화",
+          section: "Day 1~4 핵심 식당·편의점 회화",
           items: [
             { ja: "一人です", hira: "ひとりです", ko: "히토리데스", mean: "1명입니다" },
             { ja: "二人です", hira: "ふたりです", ko: "후타리데스", mean: "2명입니다" },
@@ -166,7 +170,11 @@
             { ja: "ごちそうさまでした", hira: "ごちそうさまでした", ko: "고치소우사마데시타", mean: "잘 먹었습니다!" },
             { ja: "持ち帰りでお願いします", hira: "もちかえりでおねがいします", ko: "모치카에리데 오네가이시마스", mean: "포장으로 부탁합니다 (Day 3)" },
             { ja: "大丈夫です", hira: "だいじょうぶです", ko: "다이죠우부데스", mean: "괜찮습니다 — 만능 거절! (Day 3)" },
-            { ja: "はい、お願いします", hira: "はい、おねがいします", ko: "하이, 오네가이시마스", mean: "네, 부탁합니다 (Day 3)" }
+            { ja: "はい、お願いします", hira: "はい、おねがいします", ko: "하이, 오네가이시마스", mean: "네, 부탁합니다 (Day 3)" },
+            { ja: "いいえ、していません", hira: "いいえ、していません", ko: "이이에, 시테이마센", mean: "아니요, 안 했습니다 (Day 4)" },
+            { ja: "どのくらい待ちますか？", hira: "どのくらいまちますか？", ko: "도노쿠라이 마치마스카?", mean: "얼마나 기다리나요? (Day 4)" },
+            { ja: "もう少し待ってください", hira: "もうすこし まってください", ko: "모우 스코시 맛테 쿠다사이", mean: "조금만 더 기다려 주세요 (Day 4)" },
+            { ja: "おすすめは何ですか？", hira: "おすすめはなんですか？", ko: "오스스메와 난데스카?", mean: "추천 메뉴가 뭔가요? (Day 4)" }
           ]
         }
       ],
@@ -252,7 +260,11 @@
             { ja: "会計", hira: "かいけい", ko: "카이케이", mean: "계산 / 계산대" },
             { ja: "禁煙", hira: "きんえん", ko: "킨엔", mean: "금연" },
             { ja: "税込", hira: "ぜいこみ", ko: "제이코미", mean: "세금 포함" },
+            { ja: "税抜", hira: "ぜいぬき", ko: "제이누키", mean: "세금 별도" },
             { ja: "現金のみ", hira: "げんきんのみ", ko: "겡킨노미", mean: "현금만 가능" },
+            { ja: "押す", hira: "おす", ko: "오스", mean: "밀다 (문 표지판)" },
+            { ja: "引く", hira: "ひく", ko: "히쿠", mean: "당기다 (문 표지판)" },
+            { ja: "予約", hira: "よやく", ko: "요야쿠", mean: "예약" },
             { ja: "お手洗い", hira: "おてあらい", ko: "오테아라이", mean: "화장실" }
           ]
         },
