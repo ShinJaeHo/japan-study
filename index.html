@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🇯🇵 1월 일본여행 일본어 오디오 학습장</title>
+  <title>🇯🇵 1월 일본여행 일본어 오디오 학습장 (56일 완성)</title>
   <style>
     :root {
       --bg: #f6f8fb;
@@ -15,7 +15,8 @@
       --primary: #2563eb;
       --primary-soft: #eff6ff;
       --primary-fg: #ffffff;
-      --accent: #ea580c;
+      --success: #16a34a;
+      --success-soft: #f0fdf4;
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -28,25 +29,26 @@
         --primary: #3b82f6;
         --primary-soft: #1e3a5f;
         --primary-fg: #ffffff;
-        --accent: #fb923c;
+        --success: #22c55e;
+        --success-soft: #14532d;
       }
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 20px 16px 40px;
+      padding: 20px 16px 44px;
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
-    .wrap { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+    .wrap { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
     .hero {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 24px 20px;
+      padding: 22px 20px;
     }
     .tag {
       display: inline-block;
@@ -59,36 +61,70 @@
     }
     h1 { margin: 10px 0 6px; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
     .sub { margin: 0; font-size: 14px; color: var(--muted); }
+    .progress-box {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .progress-top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; }
+    .progress-track { width: 100%; height: 9px; border-radius: 999px; background: var(--surface); overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; border-radius: 999px; background: var(--primary); transition: width 0.25s; }
+    .next-cta {
+      display: inline-flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 12px 14px; border-radius: 12px; text-decoration: none;
+      background: var(--primary); color: var(--primary-fg); font-size: 14px; font-weight: 800;
+    }
     .quick-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     .big-card {
       display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
       background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 18px; text-decoration: none; color: inherit; transition: border-color 0.15s, transform 0.15s;
+      padding: 16px 18px; text-decoration: none; color: inherit; transition: border-color 0.15s, transform 0.15s;
     }
     .big-card:hover { border-color: var(--primary); transform: translateY(-2px); }
     .big-card.primary { border-color: var(--primary); background: var(--primary-soft); }
-    .card-icon { font-size: 26px; line-height: 1; }
+    .card-icon { font-size: 24px; line-height: 1; }
     .card-title { font-size: 16px; font-weight: 800; margin: 4px 0 2px; }
     .card-desc { font-size: 13px; color: var(--muted); margin: 0; }
     .card-cta { font-size: 13px; font-weight: 700; color: var(--primary); }
     .sec-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
     h2 { margin: 0; font-size: 16px; font-weight: 800; }
     .count { font-size: 12px; color: var(--muted); font-weight: 600; }
-    .lesson-list { display: flex; flex-direction: column; gap: 10px; }
+    .week-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .week-tab {
+      font-family: inherit; font-size: 12px; font-weight: 700; padding: 7px 11px;
+      border-radius: 999px; border: 1px solid var(--border); background: var(--card);
+      color: var(--text); cursor: pointer;
+    }
+    .week-tab.active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+    .week-banner {
+      background: var(--surface); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px;
+      font-size: 13px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px;
+    }
+    .week-banner strong { color: var(--text); }
+    .week-banner span { color: var(--muted); font-weight: 600; }
+    .lesson-list { display: flex; flex-direction: column; gap: 9px; }
     .lesson-item {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
       background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 16px 18px; text-decoration: none; color: inherit; transition: border-color 0.15s;
+      padding: 14px 16px; text-decoration: none; color: inherit; transition: border-color 0.15s;
     }
     .lesson-item:hover { border-color: var(--primary); }
+    .lesson-item.done { border-color: var(--success); background: var(--success-soft); }
+    .day-col { display: flex; flex-direction: column; align-items: center; gap: 3px; flex-shrink: 0; min-width: 56px; }
     .day-badge {
-      font-size: 12px; font-weight: 800; padding: 4px 9px; border-radius: 8px;
-      background: var(--primary); color: var(--primary-fg); flex-shrink: 0;
+      font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 7px;
+      background: var(--primary); color: var(--primary-fg); width: 100%; text-align: center;
     }
+    .lesson-item.done .day-badge { background: var(--success); }
+    .day-date { font-size: 11px; font-weight: 600; color: var(--muted); }
     .lesson-info { flex: 1; min-width: 0; }
-    .lesson-title { font-size: 15px; font-weight: 700; }
+    .lesson-title { font-size: 14px; font-weight: 700; line-height: 1.35; }
     .lesson-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .arrow { font-size: 16px; font-weight: 700; color: var(--primary); flex-shrink: 0; }
+    .arrow { font-size: 15px; font-weight: 700; color: var(--primary); flex-shrink: 0; }
+    .lesson-item.done .arrow { color: var(--success); }
     .tip {
       background: var(--surface); border-radius: 12px; padding: 14px 16px;
       font-size: 13px; color: var(--muted);
@@ -103,9 +139,21 @@
 <body>
   <div class="wrap">
     <header class="hero">
-      <span class="tag">2027.01.20 일본여행 D-56 프로젝트</span>
+      <span id="dday-tag" class="tag">2027.01.20 일본여행 56일 완성 프로젝트</span>
       <h1>🇯🇵 일본어 클릭 발음 학습장</h1>
-      <p class="sub">현지 식당 막힘없는 주문 &amp; 거리·메뉴판 읽기 마스터! 모든 글자를 클릭하면 일본어 발음이 바로 재생됩니다.</p>
+      <p class="sub">Day 1부터 출발 전날 Day 56(1/19)까지 전체 오디오 레슨 완비! 모든 글자를 클릭하면 일본어 발음이 바로 재생됩니다.</p>
+
+      <div class="progress-box">
+        <div class="progress-top">
+          <span id="progress-label">학습 진도: 0 / 56일 (0%)</span>
+          <span id="week-progress" style="color:var(--muted);font-weight:600;">8주 풀코스</span>
+        </div>
+        <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+        <a id="next-cta" class="next-cta" href="./lesson.html?day=1">
+          <span id="next-cta-text">▶ 다음 레슨 시작하기: DAY 1</span>
+          <span>→</span>
+        </a>
+      </div>
     </header>
 
     <section class="quick-grid">
@@ -130,40 +178,128 @@
 
     <section>
       <div class="sec-head">
-        <h2>📚 일일 오디오 레슨</h2>
-        <span class="count">매일 업데이트</span>
+        <h2>📚 8주(56일) 일일 오디오 레슨</h2>
+        <span class="count">Day 1 ~ Day 56 완비</span>
       </div>
-      <div class="lesson-list">
-        <a class="lesson-item" href="./day04.html">
-          <span class="day-badge">DAY 4</span>
-          <div class="lesson-info">
-            <div class="lesson-title">헷갈리는 가타카나 (ク/ケ/タ·ウ/ワ) + 맛집 입장·추천 묻기</div>
-            <div class="lesson-meta">クリームパスタ·ケーキ·ウーロン茶·ワイン / 押す·引く·予約·お手洗い / 예약·웨이팅·추천 메뉴</div>
-          </div>
-          <span class="arrow">→</span>
-        </a>
-        <a class="lesson-item" href="./day03.html">
-          <span class="day-badge">DAY 3</span>
-          <div class="lesson-info">
-            <div class="lesson-title">헷갈리는 가타카나 (シ/ツ·ソ/ン) + 편의점·카페 점원 멘트</div>
-            <div class="lesson-meta">ソース·ソフトクリーム / 税込·税抜·禁煙·現金のみ / 大丈夫です·持ち帰りで</div>
-          </div>
-          <span class="arrow">→</span>
-        </a>
-        <a class="lesson-item" href="./day02.html">
-          <span class="day-badge">DAY 2</span>
-          <div class="lesson-info">
-            <div class="lesson-title">가타카나 6글자 + 가게 표지판 + 계산하기</div>
-            <div class="lesson-meta">ビ·ル·ニ·ュ·サ·ダ / 入口·出口·満席·会計 / 계산 &amp; 인사 + 셀프 퀴즈</div>
-          </div>
-          <span class="arrow">→</span>
-        </a>
-      </div>
+      <div id="week-tabs" class="week-tabs"></div>
+      <div id="week-banner" class="week-banner"></div>
+      <div id="lesson-list" class="lesson-list"></div>
     </section>
 
     <div class="tip">
-      <strong>💡 모바일 꿀팁:</strong> 브라우저 메뉴에서 <strong>「홈 화면에 추가」</strong>를 눌러두면 앱처럼 1터치로 바로 열어 공부할 수 있습니다. 친구에게 이 주소만 보내면 함께 공부할 수 있어요!
+      <strong>💡 모바일 꿀팁:</strong> 브라우저 메뉴에서 <strong>「홈 화면에 추가」</strong>를 눌러두면 앱처럼 1터치로 바로 열어 공부할 수 있습니다. 각 레슨 맨 아래 <strong>학습 완료 체크</strong>를 누르면 진도가 자동 저장됩니다!
     </div>
   </div>
+
+  <script src="./data/week1.js"></script>
+  <script src="./data/week2.js"></script>
+  <script src="./data/week3.js"></script>
+  <script src="./data/week4.js"></script>
+  <script src="./data/week5.js"></script>
+  <script src="./data/week6.js"></script>
+  <script src="./data/week7.js"></script>
+  <script src="./data/week8.js"></script>
+  <script>
+    const DONE_KEY = "japan_study_done_v1";
+    const TOTAL_DAYS = 56;
+    const WEEK_INFO = {
+      1: { name: "1주차", date: "11/25 ~ 12/1", goal: "가타카나 1단계 + 식당 입장·기본 주문" },
+      2: { name: "2주차", date: "12/2 ~ 12/8", goal: "가타카나 1초 읽기 완성 + 카페·편의점·라멘" },
+      3: { name: "3주차", date: "12/9 ~ 12/15", goal: "식당 메뉴판 핵심 한자 + 개수·인원·가격 세기" },
+      4: { name: "4주차", date: "12/16 ~ 12/22", goal: "로컬 식당·이자카야 자유 주문 & 맞춤 요청" },
+      5: { name: "5주차", date: "12/23 ~ 12/29", goal: "교통·거리 표지판 독해 + 필수 문법 3종" },
+      6: { name: "6주차", date: "12/30 ~ 1/5", goal: "쇼핑 면세 표지판 + 식당·호텔 돌발 상황 대처" },
+      7: { name: "7주차", date: "1/6 ~ 1/12", goal: "일본 6대 식당 실제 메뉴판 실전 독해" },
+      8: { name: "8주차", date: "1/13 ~ 1/19", goal: "공항~귀국 최종 풀코스 리허설 & 출발 ✈️" }
+    };
+
+    function updateDday() {
+      const target = new Date("2027-01-20T00:00:00+09:00");
+      const now = new Date();
+      const diff = Math.ceil((target - now) / (1000 * 60 * 60 * 24));
+      const tag = document.getElementById("dday-tag");
+      if (diff > 0) tag.textContent = `2027.01.20 일본여행 D-${diff} · 56일 완성 프로젝트`;
+      else if (diff === 0) tag.textContent = "✈️ 드디어 오늘! 2027.01.20 일본여행 출발!";
+      else tag.textContent = "🇯🇵 2027.01.20 일본여행 56일 마스터 학습장";
+    }
+
+    const doneMap = JSON.parse(localStorage.getItem(DONE_KEY) || "{}");
+    let doneCount = 0;
+    let firstUndone = 1;
+    let foundUndone = false;
+    for (let d = 1; d <= TOTAL_DAYS; d++) {
+      if (doneMap[String(d)]) doneCount++;
+      else if (!foundUndone) { firstUndone = d; foundUndone = true; }
+    }
+
+    const pct = Math.round((doneCount / TOTAL_DAYS) * 100);
+    document.getElementById("progress-label").textContent = `학습 진도: ${doneCount} / ${TOTAL_DAYS}일 (${pct}%)`;
+    document.getElementById("progress-fill").style.width = `${pct}%`;
+
+    const nextLesson = window.LESSONS[firstUndone] || window.LESSONS[1];
+    document.getElementById("next-cta").href = `./lesson.html?day=${nextLesson.day}`;
+    document.getElementById("next-cta-text").textContent = foundUndone
+      ? `▶ 다음 레슨: DAY ${nextLesson.day} (${nextLesson.date}) — ${nextLesson.title}`
+      : "🎉 56일 전 과정 완주! DAY 56 최종 리허설 다시 보기";
+
+    let selectedWeek = foundUndone ? nextLesson.week : 8;
+
+    function renderTabs() {
+      const tabsEl = document.getElementById("week-tabs");
+      tabsEl.innerHTML = "";
+      for (let w = 1; w <= 8; w++) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "week-tab" + (selectedWeek === w ? " active" : "");
+        btn.textContent = `${w}주차`;
+        btn.addEventListener("click", () => { selectedWeek = w; renderTabs(); renderList(); });
+        tabsEl.appendChild(btn);
+      }
+      const allBtn = document.createElement("button");
+      allBtn.type = "button";
+      allBtn.className = "week-tab" + (selectedWeek === 0 ? " active" : "");
+      allBtn.textContent = "전체 56일";
+      allBtn.addEventListener("click", () => { selectedWeek = 0; renderTabs(); renderList(); });
+      tabsEl.appendChild(allBtn);
+    }
+
+    function renderList() {
+      const banner = document.getElementById("week-banner");
+      if (selectedWeek === 0) {
+        banner.innerHTML = `<strong>전체 커리큘럼 (Day 1 ~ Day 56)</strong><span>11/25 ~ 1/19 · 8주 완성</span>`;
+      } else {
+        const info = WEEK_INFO[selectedWeek];
+        banner.innerHTML = `<strong>${info.name}: ${info.goal}</strong><span>${info.date}</span>`;
+      }
+
+      const listEl = document.getElementById("lesson-list");
+      listEl.innerHTML = "";
+      for (let d = 1; d <= TOTAL_DAYS; d++) {
+        const lesson = window.LESSONS[d];
+        if (!lesson) continue;
+        if (selectedWeek !== 0 && lesson.week !== selectedWeek) continue;
+        const isDone = !!doneMap[String(d)];
+        const a = document.createElement("a");
+        a.className = "lesson-item" + (isDone ? " done" : "");
+        a.href = `./lesson.html?day=${d}`;
+        a.innerHTML = `
+          <div class="day-col">
+            <span class="day-badge">${isDone ? "✓ " : ""}DAY ${d}</span>
+            <span class="day-date">${lesson.date}</span>
+          </div>
+          <div class="lesson-info">
+            <div class="lesson-title">${lesson.title}</div>
+            <div class="lesson-meta">${lesson.meta}</div>
+          </div>
+          <span class="arrow">${isDone ? "완료" : "→"}</span>
+        `;
+        listEl.appendChild(a);
+      }
+    }
+
+    updateDday();
+    renderTabs();
+    renderList();
+  </script>
 </body>
 </html>

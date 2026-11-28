@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>오디오 레슨 — 일본여행 일본어</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --surface: #f1f5f9;
+      --border: #dce3ec;
+      --text: #111827;
+      --muted: #5b6472;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --primary-fg: #ffffff;
+      --link: #1d4ed8;
+      --success: #16a34a;
+      --success-soft: #f0fdf4;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --surface: #283548;
+        --border: #334155;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --primary: #3b82f6;
+        --primary-soft: #1e3a5f;
+        --primary-fg: #ffffff;
+        --link: #60a5fa;
+        --success: #22c55e;
+        --success-soft: #14532d;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 16px 16px 40px; background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      line-height: 1.5; -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 13px; font-weight: 700; color: var(--primary); text-decoration: none;
+      padding: 6px 10px; border-radius: 8px; background: var(--card); border: 1px solid var(--border);
+    }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+    .pill-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .day-pill { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 6px; background: var(--primary); color: var(--primary-fg); }
+    .meta-pill { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 6px; background: var(--surface); color: var(--muted); }
+    h1 { margin: 8px 0 4px; font-size: 20px; font-weight: 800; line-height: 1.35; }
+    h2 { margin: 0 0 4px; font-size: 16px; font-weight: 800; }
+    .sub { margin: 0; font-size: 13px; color: var(--muted); }
+    .badge { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: var(--surface); color: var(--muted); font-weight: 600; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+    .speed-group { display: flex; align-items: center; gap: 6px; margin-left: auto; font-size: 12px; color: var(--muted); }
+    button {
+      font-family: inherit; font-size: 12px; font-weight: 600; padding: 7px 12px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer;
+    }
+    button.active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+    .kana-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 12px; }
+    .tile {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px 6px;
+      text-align: center; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      min-width: 0;
+    }
+    .tile:hover, .card:hover, .sign:hover { border-color: var(--primary); }
+    .playing { border-color: var(--primary) !important; box-shadow: 0 0 0 2px var(--primary); }
+    .tile-char { font-size: 18px; font-weight: 800; line-height: 1.25; word-break: keep-all; }
+    .tile-char.compact { font-size: 14px; }
+    .hira-inline { font-size: 12px; font-weight: 600; color: var(--primary); }
+    .divider { margin: 14px 0 10px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 12px; font-weight: 700; color: var(--muted); }
+    .word-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .sign-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; }
+    .sign {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px 8px;
+      text-align: center; cursor: pointer; display: flex; flex-direction: column; gap: 3px;
+    }
+    .card {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; cursor: pointer;
+    }
+    .phrase-list, .quiz-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    .actions { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; flex-shrink: 0; }
+    .pill { font-size: 12px; font-weight: 600; padding: 4px 9px; border-radius: 7px; background: var(--surface); }
+    .ext-link { font-size: 12px; color: var(--link); text-decoration: none; font-weight: 600; }
+    .ext-link:hover { text-decoration: underline; }
+    .quiz-box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+    .quiz-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+    .quiz-ans {
+      margin-top: 10px; padding: 10px; border-top: 1px solid var(--border); border-radius: 8px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; cursor: pointer;
+      background: var(--card);
+    }
+    .hidden { display: none; }
+    .done-bar {
+      display: flex; flex-direction: column; gap: 12px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+    }
+    .done-btn {
+      width: 100%; padding: 12px 16px; font-size: 14px; font-weight: 800; border-radius: 10px;
+      background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary);
+      transition: all 0.15s;
+    }
+    .done-btn.completed {
+      background: var(--success-soft); color: var(--success); border-color: var(--success);
+    }
+    .nav-row { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; }
+    .nav-link {
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 700;
+      text-decoration: none; color: var(--text); background: var(--surface); border: 1px solid var(--border);
+    }
+    .nav-link:hover { border-color: var(--primary); color: var(--primary); }
+    .nav-link.disabled { opacity: 0.4; pointer-events: none; }
+    @media (max-width: 600px) {
+      body { padding: 12px 12px 36px; }
+      .kana-grid { grid-template-columns: repeat(3, 1fr); }
+      .word-grid { grid-template-columns: 1fr; }
+      .sign-grid { grid-template-columns: repeat(2, 1fr); }
+      .speed-group { margin-left: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="back-link" href="./index.html">← 전체 목록</a>
+      <span id="voice-badge" class="badge">🔊 음성 확인 중...</span>
+    </div>
+
+    <header class="panel">
+      <div class="pill-row">
+        <span id="day-pill" class="day-pill">DAY 1</span>
+        <span id="week-pill" class="meta-pill">1주차 · 11/25</span>
+      </div>
+      <h1 id="lesson-title">불러오는 중...</h1>
+      <p id="lesson-sub" class="sub"></p>
+      <div class="controls">
+        <button id="toggle-hira" class="active" type="button">히라가나 같이 보기: ON</button>
+        <div class="speed-group">
+          <span>재생 속도:</span>
+          <button data-rate="0.7" class="rate-btn" type="button">천천히 (0.7x)</button>
+          <button data-rate="1.0" class="rate-btn active" type="button">보통 (1.0x)</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="panel">
+      <h2 id="s1-title"></h2>
+      <p id="s1-sub" class="sub"></p>
+      <div id="kana-grid" class="kana-grid"></div>
+      <div id="s1-word-title" class="divider"></div>
+      <div id="word-grid" class="word-grid"></div>
+    </section>
+
+    <section class="panel">
+      <h2 id="s2-title"></h2>
+      <p id="s2-sub" class="sub"></p>
+      <div id="sign-grid" class="sign-grid"></div>
+    </section>
+
+    <section class="panel">
+      <h2 id="s3-title"></h2>
+      <p id="s3-sub" class="sub"></p>
+      <div id="phrase-list" class="phrase-list"></div>
+    </section>
+
+    <section class="panel">
+      <h2 id="quiz-title">🎯 미니 테스트 (스스로 확인 + 발음 듣기)</h2>
+      <p class="sub">먼저 소리 내어 대답해 보고 <strong>정답 &amp; 발음 보기</strong>를 눌러 확인하세요!</p>
+      <div id="quiz-list" class="quiz-list"></div>
+    </section>
+
+    <footer class="done-bar">
+      <button id="done-btn" class="done-btn" type="button">⬜ 오늘 레슨 학습 완료 체크</button>
+      <div class="nav-row">
+        <a id="prev-link" class="nav-link" href="./index.html">← 이전 Day</a>
+        <a class="nav-link" href="./index.html">📚 목록</a>
+        <a id="next-link" class="nav-link" href="./index.html">다음 Day →</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="./data/week1.js"></script>
+  <script src="./data/week2.js"></script>
+  <script src="./data/week3.js"></script>
+  <script src="./data/week4.js"></script>
+  <script src="./data/week5.js"></script>
+  <script src="./data/week6.js"></script>
+  <script src="./data/week7.js"></script>
+  <script src="./data/week8.js"></script>
+  <script>
+    const DONE_KEY = "japan_study_done_v1";
+    const PREF_KEY = "japan_study_pref_v1";
+    const TOTAL_DAYS = 56;
+
+    const params = new URLSearchParams(window.location.search);
+    const rawDay = parseInt(params.get("day") || "1", 10);
+    const currentDay = Math.max(1, Math.min(TOTAL_DAYS, isNaN(rawDay) ? 1 : rawDay));
+    const LESSON = (window.LESSONS && window.LESSONS[currentDay]) || window.LESSONS[1];
+
+    const savedPref = JSON.parse(localStorage.getItem(PREF_KEY) || "{}");
+    let showHira = savedPref.showHira !== undefined ? savedPref.showHira : true;
+    let speechRate = savedPref.speechRate || 1.0;
+    let jaVoice = null;
+    let activeEl = null;
+
+    function getDoneMap() {
+      return JSON.parse(localStorage.getItem(DONE_KEY) || "{}");
+    }
+
+    function savePref() {
+      localStorage.setItem(PREF_KEY, JSON.stringify({ showHira, speechRate }));
+    }
+
+    function initVoices() {
+      const badge = document.getElementById("voice-badge");
+      if (!("speechSynthesis" in window)) {
+        badge.textContent = "음성 미지원 (파파고 ↗ 사용)";
+        return;
+      }
+      const voices = window.speechSynthesis.getVoices();
+      jaVoice = voices.find(v => v.lang === "ja-JP") || voices.find(v => v.lang && v.lang.toLowerCase().startsWith("ja")) || null;
+      badge.textContent = jaVoice ? "🔊 일본어 음성 준비됨" : "🔊 클릭 시 일본어 재생";
+    }
+    if ("speechSynthesis" in window) {
+      initVoices();
+      window.speechSynthesis.onvoiceschanged = initVoices;
+    } else {
+      initVoices();
+    }
+
+    function speak(text, el) {
+      if (activeEl) activeEl.classList.remove("playing");
+      activeEl = el;
+      if (el) el.classList.add("playing");
+
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "ja-JP";
+        u.rate = speechRate;
+        if (jaVoice) u.voice = jaVoice;
+        u.onend = () => el && el.classList.remove("playing");
+        u.onerror = () => el && el.classList.remove("playing");
+        window.speechSynthesis.speak(u);
+      } else {
+        window.open(`https://papago.naver.com/?sk=ja&tk=ko&st=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+        setTimeout(() => el && el.classList.remove("playing"), 600);
+      }
+    }
+
+    function papagoLink(text) {
+      const a = document.createElement("a");
+      a.className = "ext-link";
+      a.href = `https://papago.naver.com/?sk=ja&tk=ko&st=${encodeURIComponent(text)}`;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = "파파고 ↗";
+      a.addEventListener("click", e => e.stopPropagation());
+      return a;
+    }
+
+    function updateDoneButton() {
+      const done = !!getDoneMap()[String(LESSON.day)];
+      const btn = document.getElementById("done-btn");
+      btn.classList.toggle("completed", done);
+      btn.textContent = done
+        ? `✅ Day ${LESSON.day} 학습 완료! (다시 누르면 해제)`
+        : `⬜ Day ${LESSON.day} 학습 완료 체크하기`;
+    }
+
+    function setupStaticHeader() {
+      document.title = `Day ${LESSON.day} 오디오 레슨 — 일본여행 일본어`;
+      document.getElementById("day-pill").textContent = `DAY ${LESSON.day}`;
+      document.getElementById("week-pill").textContent = `${LESSON.week}주차 · ${LESSON.date}`;
+      document.getElementById("lesson-title").textContent = LESSON.title;
+      document.getElementById("lesson-sub").textContent = LESSON.subtitle;
+      document.getElementById("s1-title").textContent = LESSON.s1Title;
+      document.getElementById("s1-sub").innerHTML = LESSON.s1Sub;
+      document.getElementById("s1-word-title").textContent = LESSON.s1WordTitle;
+      document.getElementById("s2-title").textContent = LESSON.s2Title;
+      document.getElementById("s2-sub").textContent = LESSON.s2Sub;
+      document.getElementById("s3-title").textContent = LESSON.s3Title;
+      document.getElementById("s3-sub").innerHTML = LESSON.s3Sub;
+      document.getElementById("quiz-title").textContent = `🎯 Day ${LESSON.day} 미니 테스트 (스스로 확인 + 발음 듣기)`;
+
+      const prevLink = document.getElementById("prev-link");
+      if (LESSON.day > 1) {
+        prevLink.href = `./lesson.html?day=${LESSON.day - 1}`;
+        prevLink.textContent = `← Day ${LESSON.day - 1}`;
+      } else {
+        prevLink.classList.add("disabled");
+        prevLink.textContent = "첫 레슨";
+      }
+
+      const nextLink = document.getElementById("next-link");
+      if (LESSON.day < TOTAL_DAYS) {
+        nextLink.href = `./lesson.html?day=${LESSON.day + 1}`;
+        nextLink.textContent = `Day ${LESSON.day + 1} →`;
+      } else {
+        nextLink.classList.add("disabled");
+        nextLink.textContent = "✈️ 출발!";
+      }
+
+      const toggleBtn = document.getElementById("toggle-hira");
+      toggleBtn.textContent = `히라가나 같이 보기: ${showHira ? "ON" : "OFF"}`;
+      toggleBtn.classList.toggle("active", showHira);
+      document.querySelectorAll(".rate-btn").forEach(b => b.classList.toggle("active", parseFloat(b.dataset.rate) === speechRate));
+      updateDoneButton();
+    }
+
+    function renderAll() {
+      const kanaGrid = document.getElementById("kana-grid");
+      kanaGrid.innerHTML = "";
+      LESSON.tiles.forEach(item => {
+        const tile = document.createElement("button");
+        tile.type = "button";
+        tile.className = "tile";
+        tile.addEventListener("click", () => speak(item.speak || item.main, tile));
+        const isCompact = item.main.length >= 3;
+        tile.innerHTML = `
+          <div class="tile-char${isCompact ? " compact" : ""}">${item.main}</div>
+          ${showHira && item.hira !== item.main ? `<div class="hira-inline">${item.hira}</div>` : ""}
+          <div style="font-size:12px;font-weight:700;">${item.ko}</div>
+          <div style="font-size:11px;color:var(--muted);">${item.tip}</div>
+        `;
+        kanaGrid.appendChild(tile);
+      });
+
+      const wordGrid = document.getElementById("word-grid");
+      wordGrid.innerHTML = "";
+      LESSON.words.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.addEventListener("click", () => speak(item.ja, card));
+        const left = document.createElement("div");
+        left.innerHTML = `
+          <div style="font-size:16px;font-weight:800;">${item.ja}${showHira && item.hira !== item.ja ? ` <span class="hira-inline">(${item.hira})</span>` : ""}</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px;">${item.mean} · ${item.ko}</div>
+        `;
+        const right = document.createElement("div");
+        right.className = "actions";
+        const pill = document.createElement("span");
+        pill.className = "pill";
+        pill.textContent = "🔊 듣기";
+        right.append(pill, papagoLink(item.ja));
+        card.append(left, right);
+        wordGrid.appendChild(card);
+      });
+
+      const signGrid = document.getElementById("sign-grid");
+      signGrid.innerHTML = "";
+      LESSON.signs.forEach(item => {
+        const el = document.createElement("div");
+        el.className = "sign";
+        el.addEventListener("click", () => speak(item.ja, el));
+        el.innerHTML = `
+          <div style="font-size:16px;font-weight:800;word-break:keep-all;">${item.ja}</div>
+          ${showHira ? `<div class="hira-inline">${item.hira}</div>` : ""}
+          <div style="font-size:12px;font-weight:700;">${item.mean}</div>
+          <div style="font-size:11px;color:var(--muted);">🔊 ${item.ko}</div>
+        `;
+        signGrid.appendChild(el);
+      });
+
+      const phraseList = document.getElementById("phrase-list");
+      phraseList.innerHTML = "";
+      LESSON.phrases.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.addEventListener("click", () => speak(item.ja, card));
+        const left = document.createElement("div");
+        left.innerHTML = `
+          <div style="font-size:12px;font-weight:700;color:var(--muted);">${item.label}</div>
+          <div style="font-size:16px;font-weight:800;margin-top:3px;">${item.ja}</div>
+          ${showHira ? `<div class="hira-inline" style="margin-top:2px;">${item.hira}</div>` : ""}
+          <div style="font-size:12px;color:var(--muted);margin-top:3px;">${item.ko}</div>
+        `;
+        const right = document.createElement("div");
+        right.className = "actions";
+        const pill = document.createElement("span");
+        pill.className = "pill";
+        pill.textContent = "🔊 재생";
+        right.append(pill, papagoLink(item.ja));
+        card.append(left, right);
+        phraseList.appendChild(card);
+      });
+
+      const quizList = document.getElementById("quiz-list");
+      quizList.innerHTML = "";
+      LESSON.quizzes.forEach(item => {
+        const box = document.createElement("div");
+        box.className = "quiz-box";
+        const top = document.createElement("div");
+        top.className = "quiz-top";
+        const qEl = document.createElement("div");
+        qEl.style.cssText = "font-size:14px;font-weight:600;flex:1;";
+        qEl.textContent = item.q;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = "정답 & 발음 보기";
+
+        const ans = document.createElement("div");
+        ans.className = "quiz-ans hidden";
+        ans.addEventListener("click", () => speak(item.aJa, ans));
+        ans.innerHTML = `
+          <div>
+            <div style="font-size:14px;font-weight:800;">${item.aJa}</div>
+            <div class="hira-inline" style="margin-top:2px;">${item.aHira}</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:2px;">${item.aKo}</div>
+          </div>
+          <span class="pill" style="background:var(--primary);color:var(--primary-fg);">🔊 듣기</span>
+        `;
+
+        btn.addEventListener("click", () => {
+          const isHidden = ans.classList.contains("hidden");
+          ans.classList.toggle("hidden");
+          btn.textContent = isHidden ? "정답 숨기기" : "정답 & 발음 보기";
+          if (isHidden) speak(item.aJa, ans);
+        });
+
+        top.append(qEl, btn);
+        box.append(top, ans);
+        quizList.appendChild(box);
+      });
+    }
+
+    document.getElementById("toggle-hira").addEventListener("click", e => {
+      showHira = !showHira;
+      e.target.textContent = `히라가나 같이 보기: ${showHira ? "ON" : "OFF"}`;
+      e.target.classList.toggle("active", showHira);
+      savePref();
+      renderAll();
+    });
+
+    document.querySelectorAll(".rate-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        speechRate = parseFloat(btn.dataset.rate);
+        document.querySelectorAll(".rate-btn").forEach(b => b.classList.toggle("active", parseFloat(b.dataset.rate) === speechRate));
+        savePref();
+      });
+    });
+
+    document.getElementById("done-btn").addEventListener("click", () => {
+      const map = getDoneMap();
+      const key = String(LESSON.day);
+      map[key] = !map[key];
+      localStorage.setItem(DONE_KEY, JSON.stringify(map));
+      updateDoneButton();
+    });
+
+    setupStaticHeader();
+    renderAll();
+  </script>
+</body>
+</html>
