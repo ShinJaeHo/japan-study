@@ -17,6 +17,7 @@
       --primary-fg: #ffffff;
       --success: #16a34a;
       --success-soft: #f0fdf4;
+      --accent: #ea580c;
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -31,6 +32,7 @@
         --primary-fg: #ffffff;
         --success: #22c55e;
         --success-soft: #14532d;
+        --accent: #fb923c;
       }
     }
     * { box-sizing: border-box; }
@@ -118,6 +120,7 @@
       font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 7px;
       background: var(--primary); color: var(--primary-fg); width: 100%; text-align: center;
     }
+    .day-badge.accent { background: var(--accent); }
     .lesson-item.done .day-badge { background: var(--success); }
     .day-date { font-size: 11px; font-weight: 600; color: var(--muted); }
     .lesson-info { flex: 1; min-width: 0; }
@@ -184,6 +187,37 @@
       <div id="week-tabs" class="week-tabs"></div>
       <div id="week-banner" class="week-banner"></div>
       <div id="lesson-list" class="lesson-list"></div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <h2>⚔️ 템빨 모티브 기초 일본어 대본</h2>
+        <span class="count">EP 1~2 · 초급 연습용</span>
+      </div>
+      <div class="lesson-list">
+        <a class="lesson-item" href="./tempal-ep01.html">
+          <div class="day-col">
+            <span class="day-badge accent">EP 1</span>
+            <span class="day-date">기초</span>
+          </div>
+          <div class="lesson-info">
+            <div class="lesson-title">1화: 최악의 운, 그리고 전설의 퀘스트</div>
+            <div class="lesson-meta">단어 8개 + 10문장 연속 듣기 / 〜がない · ちょっといいですか · これは何ですか</div>
+          </div>
+          <span class="arrow">→</span>
+        </a>
+        <a class="lesson-item" href="./tempal-ep02.html">
+          <div class="day-col">
+            <span class="day-badge accent">EP 2</span>
+            <span class="day-date">기초</span>
+          </div>
+          <div class="lesson-info">
+            <div class="lesson-title">2화: 전설의 대장장이, 직접 만들면 되잖아!</div>
+            <div class="lesson-meta">단어 8개 + 10문장 연속 듣기 / ちょっと待ってください · いくらですか · これをください</div>
+          </div>
+          <span class="arrow">→</span>
+        </a>
+      </div>
     </section>
 
     <div class="tip">

@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>템빨 기초 일본어 EP 1 — 최악의 운과 전설의 퀘스트</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --surface: #f1f5f9;
+      --border: #dce3ec;
+      --text: #111827;
+      --muted: #5b6472;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --primary-fg: #ffffff;
+      --accent: #ea580c;
+      --accent-soft: #fff7ed;
+      --sys: #7c3aed;
+      --sys-soft: #f5f3ff;
+      --npc: #059669;
+      --npc-soft: #ecfdf5;
+      --link: #1d4ed8;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --surface: #283548;
+        --border: #334155;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --primary: #3b82f6;
+        --primary-soft: #1e3a5f;
+        --primary-fg: #ffffff;
+        --accent: #fb923c;
+        --accent-soft: #431407;
+        --sys: #a78bfa;
+        --sys-soft: #2e1065;
+        --npc: #34d399;
+        --npc-soft: #064e3b;
+        --link: #60a5fa;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 16px 16px 40px; background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      line-height: 1.55; -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 13px; font-weight: 700; color: var(--primary); text-decoration: none;
+      padding: 6px 10px; border-radius: 8px; background: var(--card); border: 1px solid var(--border);
+    }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+    .ep-pill {
+      display: inline-block; font-size: 12px; font-weight: 800; padding: 3px 9px; border-radius: 6px;
+      background: var(--accent); color: #ffffff;
+    }
+    h1 { margin: 8px 0 4px; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+    h2 { margin: 0 0 4px; font-size: 16px; font-weight: 800; }
+    .sub { margin: 0; font-size: 13px; color: var(--muted); }
+    .notice {
+      margin-top: 10px; padding: 8px 10px; border-radius: 8px;
+      background: var(--surface); font-size: 12px; color: var(--muted);
+    }
+    .badge { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: var(--surface); color: var(--muted); font-weight: 600; }
+    .controls {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border);
+    }
+    .speed-group { display: flex; align-items: center; gap: 6px; margin-left: auto; font-size: 12px; color: var(--muted); }
+    button {
+      font-family: inherit; font-size: 12px; font-weight: 600; padding: 7px 12px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer;
+    }
+    button.active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+    button.play-all { background: var(--accent); color: #ffffff; border-color: var(--accent); font-weight: 700; }
+    button.play-all.stop { background: #dc2626; border-color: #dc2626; }
+    .word-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
+    .card {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .card:hover { border-color: var(--primary); }
+    .playing { border-color: var(--primary) !important; box-shadow: 0 0 0 2px var(--primary); }
+    .hira-inline { font-size: 13px; font-weight: 600; color: var(--primary); }
+    .ko-inline { font-size: 12px; color: var(--muted); }
+    .scene-title {
+      margin: 16px 0 8px; padding: 6px 10px; border-radius: 8px;
+      background: var(--surface); font-size: 13px; font-weight: 800; color: var(--text);
+    }
+    .scene-title:first-of-type { margin-top: 12px; }
+    .script-list, .pattern-list, .quiz-list { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+    .speaker-row { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+    .speaker-tag {
+      font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+      background: var(--primary-soft); color: var(--primary);
+    }
+    .speaker-tag.npc { background: var(--npc-soft); color: var(--npc); }
+    .speaker-tag.sys { background: var(--sys-soft); color: var(--sys); }
+    .line-num { font-size: 11px; font-weight: 700; color: var(--muted); }
+    .ja-text { font-size: 17px; font-weight: 800; line-height: 1.4; }
+    .mean-text { font-size: 13px; font-weight: 700; margin-top: 4px; }
+    .tip-text {
+      font-size: 12px; color: var(--muted); margin-top: 4px;
+      padding-top: 4px; border-top: 1px dashed var(--border);
+    }
+    .actions { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; flex-shrink: 0; }
+    .pill { font-size: 12px; font-weight: 600; padding: 4px 9px; border-radius: 7px; background: var(--surface); }
+    .ext-link { font-size: 12px; color: var(--link); text-decoration: none; font-weight: 600; }
+    .ext-link:hover { text-decoration: underline; }
+    .pattern-box {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px;
+    }
+    .pattern-title { font-size: 14px; font-weight: 800; color: var(--primary); }
+    .pattern-desc { font-size: 13px; color: var(--muted); margin-top: 3px; }
+    .quiz-box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+    .quiz-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+    .quiz-ans {
+      margin-top: 10px; padding: 10px; border-top: 1px solid var(--border); border-radius: 8px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; cursor: pointer;
+      background: var(--card);
+    }
+    .hidden { display: none; }
+    .ep-nav { display: flex; justify-content: space-between; gap: 10px; }
+    .ep-nav a {
+      flex: 1; text-align: center; text-decoration: none; font-size: 14px; font-weight: 700;
+      padding: 12px 14px; border-radius: 12px; background: var(--card); border: 1px solid var(--border); color: var(--text);
+    }
+    .ep-nav a.next { background: var(--primary); border-color: var(--primary); color: var(--primary-fg); }
+    @media (max-width: 600px) {
+      body { padding: 12px 12px 32px; }
+      .word-grid { grid-template-columns: 1fr; }
+      .speed-group { margin-left: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="back-link" href="./index.html">← 홈으로</a>
+      <span id="voice-badge" class="badge">🔊 음성 확인 중...</span>
+    </div>
+
+    <header class="panel">
+      <span class="ep-pill">⚔️ 템빨 기초 EP 1</span>
+      <h1>1화: 최악의 운, 그리고 전설의 퀘스트</h1>
+      <p class="sub">일본어 기초 문장으로 스토리 따라 읽기! 문장을 누르면 발음이 재생됩니다.</p>
+      <div class="notice">
+        ※ 실제 방영 대본이 아니라 『템빨』의 스토리·상황을 모티브로 초급 일본어 공부용으로 구성한 오리지널 연습 대본입니다.
+      </div>
+      <div class="controls">
+        <button id="play-all-btn" class="play-all" type="button">▶ 대본 전체 연속 듣기</button>
+        <button id="toggle-hira" class="active" type="button">히라가나: ON</button>
+        <button id="toggle-ko" class="active" type="button">한글 발음: ON</button>
+        <div class="speed-group">
+          <span>속도:</span>
+          <button data-rate="0.7" class="rate-btn" type="button">0.7x</button>
+          <button data-rate="0.85" class="rate-btn active" type="button">0.85x</button>
+          <button data-rate="1.0" class="rate-btn" type="button">1.0x</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="panel">
+      <h2>① 1화 먼저 익히는 기초 단어 8개</h2>
+      <p class="sub">게임·애니에서 자주 들리는 가타카나와 일상 필수 단어입니다. 클릭해서 먼저 귀에 익혀보세요.</p>
+      <div id="word-grid" class="word-grid"></div>
+    </section>
+
+    <section class="panel">
+      <h2>② 1화 기초 오디오 대본 (총 10문장)</h2>
+      <p class="sub">한 줄씩 눌러서 듣고, 입으로 2~3번씩 따라 말해 보세요. 여행 회화에서도 그대로 쓰는 표현이 숨어 있어요!</p>
+      <div id="script-wrap"></div>
+    </section>
+
+    <section class="panel">
+      <h2>③ 오늘의 여행·일상 만능 패턴 3개</h2>
+      <p class="sub">1화 대본 속 문장을 일상에서 바로 써먹는 공식입니다.</p>
+      <div class="pattern-list">
+        <div class="pattern-box">
+          <div class="pattern-title">1) 〜がない (〜가 없다)</div>
+          <div class="pattern-desc">お金がない (돈이 없다) / 時間がない (시간이 없다) — 명사 뒤에 「がない」만 붙이면 끝!</div>
+        </div>
+        <div class="pattern-box">
+          <div class="pattern-title">2) すみません、ちょっと いいですか？</div>
+          <div class="pattern-desc">"실례합니다, 잠깐 괜찮을까요?" — 길 물을 때, 식당에서 직원 부를 때 가장 정중한 만능 첫마디입니다.</div>
+        </div>
+        <div class="pattern-box">
+          <div class="pattern-title">3) これは 何ですか？ (이건 무엇인가요?)</div>
+          <div class="pattern-desc">메뉴판이나 상점에서 모르는 물건을 가리키며 물어볼 때 100% 통하는 초급 필수 문장입니다.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>🎯 EP 1 셀프 복습 퀴즈</h2>
+      <p class="sub">먼저 일본어로 말해본 뒤 <strong>정답 &amp; 발음 보기</strong>를 눌러 확인하세요!</p>
+      <div id="quiz-list" class="quiz-list"></div>
+    </section>
+
+    <nav class="ep-nav">
+      <a href="./index.html">🏠 학습장 홈</a>
+      <a class="next" href="./tempal-ep02.html">2화: 전설의 대장장이 →</a>
+    </nav>
+  </div>
+
+  <script>
+    const WORDS = [
+      { ja: "アイテム", hira: "あいてむ", ko: "아이테무", mean: "아이템" },
+      { ja: "ゲーム", hira: "げーむ", ko: "게에무", mean: "게임" },
+      { ja: "クエスト", hira: "くえすと", ko: "쿠에스토", mean: "퀘스트" },
+      { ja: "レベル", hira: "れべる", ko: "레베루", mean: "레벨" },
+      { ja: "本", hira: "ほん", ko: "혼", mean: "책" },
+      { ja: "お金", hira: "おかね", ko: "오카네", mean: "돈" },
+      { ja: "すごい", hira: "すごい", ko: "스고이", mean: "대단하다 / 굉장하다" },
+      { ja: "今日", hira: "きょう", ko: "쿄오", mean: "오늘" }
+    ];
+
+    const SCENES = [
+      {
+        title: "Scene 1. 오늘도 최악의 운",
+        lines: [
+          {
+            speaker: "그리드", role: "grid",
+            ja: "今日もだめだ……。",
+            hira: "きょうも だめだ……。",
+            ko: "쿄오모 다메다……",
+            mean: "오늘도 안 되네…….",
+            tip: "今日も(오늘도) + だめだ(안 되다/망했다)"
+          },
+          {
+            speaker: "그리드", role: "grid",
+            ja: "お金がない。レベルも低い。",
+            hira: "おかねが ない。れべるも ひくい。",
+            ko: "오카네가 나이. 레베루모 히쿠이.",
+            mean: "돈이 없어. 레벨도 낮아.",
+            tip: "〜がない(~이 없다) / 低い(ひくい, 낮다)"
+          },
+          {
+            speaker: "그리드", role: "grid",
+            ja: "でも、このゲームはやめられない。",
+            hira: "でも、この げーむは やめられない。",
+            ko: "데모, 코노 게에무와 야메라레나이.",
+            mean: "그래도 이 게임은 그만둘 수 없어.",
+            tip: "でも(그래도/하지만) / この〜(이 ~)"
+          }
+        ]
+      },
+      {
+        title: "Scene 2. 우연한 퀘스트와 신비한 책",
+        lines: [
+          {
+            speaker: "NPC", role: "npc",
+            ja: "すみません、ちょっといいですか？",
+            hira: "すみません、ちょっと いいですか？",
+            ko: "스미마센, 춋토 이이데스카?",
+            mean: "실례합니다, 잠깐 괜찮을까요?",
+            tip: "말 걸 때 쓰는 일본어 최고 필수 표현!"
+          },
+          {
+            speaker: "그리드", role: "grid",
+            ja: "はい、何ですか？",
+            hira: "はい、なんですか？",
+            ko: "하이, 난데스카?",
+            mean: "네, 무엇인가요?",
+            tip: "何ですか(なんですか) = 뭐예요? / 무슨 일인가요?"
+          },
+          {
+            speaker: "NPC", role: "npc",
+            ja: "このクエストをお願いします。",
+            hira: "この くえすとを おねがいします。",
+            ko: "코노 쿠에스토오 오네가이시마스.",
+            mean: "이 퀘스트를 부탁합니다.",
+            tip: "〜をお願いします = ~을/를 부탁합니다 (주문할 때도 동일!)"
+          },
+          {
+            speaker: "그리드", role: "grid",
+            ja: "わあ、この本は何ですか？",
+            hira: "わあ、この ほんは なんですか？",
+            ko: "와아, 코노 혼와 난데스카?",
+            mean: "우와, 이 책은 뭐예요?",
+            tip: "この本(이 책) + は 何ですか(는 무엇인가요?)"
+          },
+          {
+            speaker: "시스템", role: "sys",
+            ja: "伝説のアイテムを手に入れました！",
+            hira: "でんせつの あいてむを てに いれました！",
+            ko: "덴세츠노 아이테무오 테니 이레마시타!",
+            mean: "전설의 아이템을 손에 넣었습니다!",
+            tip: "伝説(でんせつ, 전설) / 手に入れる(손에 넣다)"
+          }
+        ]
+      },
+      {
+        title: "Scene 3. 인생 역전의 시작",
+        lines: [
+          {
+            speaker: "그리드", role: "grid",
+            ja: "すごい！本当にすごいです！",
+            hira: "すごい！ほんとうに すごいです！",
+            ko: "스고이! 혼토오니 스고이데스!",
+            mean: "대단해! 정말 대단해요!",
+            tip: "本当に(ほんとうに) = 정말로"
+          },
+          {
+            speaker: "그리드", role: "grid",
+            ja: "よし、今日から変わります！",
+            hira: "よし、きょうから かわります！",
+            ko: "요시, 쿄오카라 카와리마스!",
+            mean: "좋아, 오늘부터 달라질 거야!",
+            tip: "よし(좋아!) / 〜から(~부터) / 変わります(달라집니다)"
+          }
+        ]
+      }
+    ];
+
+    const QUIZZES = [
+      {
+        q: "Q1. '돈이 없어'를 일본어로 말하면?",
+        aJa: "お金がない。",
+        aHira: "おかねが ない。",
+        aKo: "오카네가 나이."
+      },
+      {
+        q: "Q2. 누군가에게 말 걸 때: '실례합니다, 잠깐 괜찮을까요?'",
+        aJa: "すみません、ちょっといいですか？",
+        aHira: "すみません、ちょっと いいですか？",
+        aKo: "스미마센, 춋토 이이데스카?"
+      },
+      {
+        q: "Q3. 신기한 물건을 보고: '이 책은 뭐예요?'",
+        aJa: "この本は何ですか？",
+        aHira: "この ほんは なんですか？",
+        aKo: "코노 혼와 난데스카?"
+      },
+      {
+        q: "Q4. 깜짝 놀라며: '대단해! 정말 대단해요!'",
+        aJa: "すごい！本当にすごいです！",
+        aHira: "すごい！ほんとうに すごいです！",
+        aKo: "스고이! 혼토오니 스고이데스!"
+      }
+    ];
+
+    let showHira = true;
+    let showKo = true;
+    let speechRate = 0.85;
+    let jaVoice = null;
+    let activeEl = null;
+    let isPlayingAll = false;
+    let scriptCards = [];
+
+    function initVoices() {
+      const badge = document.getElementById("voice-badge");
+      if (!("speechSynthesis" in window)) {
+        badge.textContent = "음성 미지원 (파파고 ↗ 사용)";
+        return;
+      }
+      const voices = window.speechSynthesis.getVoices();
+      jaVoice = voices.find(v => v.lang === "ja-JP") || voices.find(v => v.lang && v.lang.toLowerCase().startsWith("ja")) || null;
+      badge.textContent = jaVoice ? "🔊 일본어 음성 준비됨" : "🔊 클릭 시 일본어 재생";
+    }
+    if ("speechSynthesis" in window) {
+      initVoices();
+      window.speechSynthesis.onvoiceschanged = initVoices;
+    } else {
+      initVoices();
+    }
+
+    function stopAllPlayback() {
+      isPlayingAll = false;
+      const btn = document.getElementById("play-all-btn");
+      btn.textContent = "▶ 대본 전체 연속 듣기";
+      btn.classList.remove("stop");
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      if (activeEl) {
+        activeEl.classList.remove("playing");
+        activeEl = null;
+      }
+    }
+
+    function speak(text, el, onFinish) {
+      if (activeEl) activeEl.classList.remove("playing");
+      activeEl = el;
+      if (el) el.classList.add("playing");
+
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "ja-JP";
+        u.rate = speechRate;
+        if (jaVoice) u.voice = jaVoice;
+        u.onend = () => {
+          if (el) el.classList.remove("playing");
+          if (onFinish) onFinish();
+        };
+        u.onerror = () => {
+          if (el) el.classList.remove("playing");
+          if (onFinish) onFinish();
+        };
+        window.speechSynthesis.speak(u);
+      } else {
+        window.open(`https://papago.naver.com/?sk=ja&tk=ko&st=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+        setTimeout(() => {
+          if (el) el.classList.remove("playing");
+          if (onFinish) onFinish();
+        }, 600);
+      }
+    }
+
+    function playSequence(index) {
+      if (!isPlayingAll || index >= scriptCards.length) {
+        stopAllPlayback();
+        return;
+      }
+      const { text, el } = scriptCards[index];
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      speak(text, el, () => {
+        if (isPlayingAll) {
+          setTimeout(() => playSequence(index + 1), 450);
+        }
+      });
+    }
+
+    function papagoLink(text) {
+      const a = document.createElement("a");
+      a.className = "ext-link";
+      a.href = `https://papago.naver.com/?sk=ja&tk=ko&st=${encodeURIComponent(text)}`;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = "파파고 ↗";
+      a.addEventListener("click", e => e.stopPropagation());
+      return a;
+    }
+
+    function renderAll() {
+      const wordGrid = document.getElementById("word-grid");
+      wordGrid.innerHTML = "";
+      WORDS.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.addEventListener("click", () => {
+          if (isPlayingAll) stopAllPlayback();
+          speak(item.ja, card);
+        });
+        const left = document.createElement("div");
+        left.innerHTML = `
+          <div style="font-size:16px;font-weight:800;">${item.ja}${showHira ? ` <span class="hira-inline">(${item.hira})</span>` : ""}</div>
+          <div style="font-size:13px;font-weight:600;margin-top:2px;">${item.mean}${showKo ? ` <span class="ko-inline">· ${item.ko}</span>` : ""}</div>
+        `;
+        const right = document.createElement("div");
+        right.className = "actions";
+        const pill = document.createElement("span");
+        pill.className = "pill";
+        pill.textContent = "🔊 듣기";
+        right.append(pill, papagoLink(item.ja));
+        card.append(left, right);
+        wordGrid.appendChild(card);
+      });
+
+      const scriptWrap = document.getElementById("script-wrap");
+      scriptWrap.innerHTML = "";
+      scriptCards = [];
+      let lineCounter = 0;
+
+      SCENES.forEach(scene => {
+        const title = document.createElement("div");
+        title.className = "scene-title";
+        title.textContent = scene.title;
+        scriptWrap.appendChild(title);
+
+        const list = document.createElement("div");
+        list.className = "script-list";
+
+        scene.lines.forEach(line => {
+          lineCounter += 1;
+          const card = document.createElement("div");
+          card.className = "card";
+          card.addEventListener("click", () => {
+            if (isPlayingAll) stopAllPlayback();
+            speak(line.ja, card);
+          });
+
+          const left = document.createElement("div");
+          left.style.flex = "1";
+          const roleClass = line.role === "npc" ? "npc" : line.role === "sys" ? "sys" : "";
+          left.innerHTML = `
+            <div class="speaker-row">
+              <span class="speaker-tag ${roleClass}">${line.speaker}</span>
+              <span class="line-num">#${lineCounter}</span>
+            </div>
+            <div class="ja-text">${line.ja}</div>
+            ${showHira ? `<div class="hira-inline" style="margin-top:2px;">${line.hira}</div>` : ""}
+            ${showKo ? `<div class="ko-inline" style="margin-top:2px;">${line.ko}</div>` : ""}
+            <div class="mean-text">${line.mean}</div>
+            <div class="tip-text">💡 ${line.tip}</div>
+          `;
+
+          const right = document.createElement("div");
+          right.className = "actions";
+          const pill = document.createElement("span");
+          pill.className = "pill";
+          pill.textContent = "🔊 재생";
+          right.append(pill, papagoLink(line.ja));
+
+          card.append(left, right);
+          list.appendChild(card);
+          scriptCards.push({ text: line.ja, el: card });
+        });
+
+        scriptWrap.appendChild(list);
+      });
+
+      const quizList = document.getElementById("quiz-list");
+      quizList.innerHTML = "";
+      QUIZZES.forEach(item => {
+        const box = document.createElement("div");
+        box.className = "quiz-box";
+
+        const top = document.createElement("div");
+        top.className = "quiz-top";
+        const qEl = document.createElement("div");
+        qEl.style.cssText = "font-size:14px;font-weight:600;flex:1;";
+        qEl.textContent = item.q;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = "정답 & 발음 보기";
+
+        const ans = document.createElement("div");
+        ans.className = "quiz-ans hidden";
+        ans.addEventListener("click", () => {
+          if (isPlayingAll) stopAllPlayback();
+          speak(item.aJa, ans);
+        });
+        ans.innerHTML = `
+          <div>
+            <div style="font-size:15px;font-weight:800;">${item.aJa}</div>
+            <div class="hira-inline" style="margin-top:2px;">${item.aHira}</div>
+            <div class="ko-inline" style="margin-top:2px;">${item.aKo}</div>
+          </div>
+          <span class="pill" style="background:var(--primary);color:var(--primary-fg);">🔊 듣기</span>
+        `;
+
+        btn.addEventListener("click", () => {
+          const isHidden = ans.classList.contains("hidden");
+          ans.classList.toggle("hidden");
+          btn.textContent = isHidden ? "정답 숨기기" : "정답 & 발음 보기";
+          if (isHidden) {
+            if (isPlayingAll) stopAllPlayback();
+            speak(item.aJa, ans);
+          }
+        });
+
+        top.append(qEl, btn);
+        box.append(top, ans);
+        quizList.appendChild(box);
+      });
+    }
+
+    document.getElementById("play-all-btn").addEventListener("click", () => {
+      if (isPlayingAll) {
+        stopAllPlayback();
+      } else {
+        isPlayingAll = true;
+        const btn = document.getElementById("play-all-btn");
+        btn.textContent = "⏹ 연속 듣기 정지";
+        btn.classList.add("stop");
+        playSequence(0);
+      }
+    });
+
+    document.getElementById("toggle-hira").addEventListener("click", e => {
+      showHira = !showHira;
+      e.target.textContent = `히라가나: ${showHira ? "ON" : "OFF"}`;
+      e.target.classList.toggle("active", showHira);
+      renderAll();
+    });
+
+    document.getElementById("toggle-ko").addEventListener("click", e => {
+      showKo = !showKo;
+      e.target.textContent = `한글 발음: ${showKo ? "ON" : "OFF"}`;
+      e.target.classList.toggle("active", showKo);
+      renderAll();
+    });
+
+    document.querySelectorAll(".rate-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        speechRate = parseFloat(btn.dataset.rate);
+        document.querySelectorAll(".rate-btn").forEach(b => b.classList.toggle("active", parseFloat(b.dataset.rate) === speechRate));
+      });
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
