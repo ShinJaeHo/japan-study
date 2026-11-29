@@ -16,7 +16,6 @@
       --primary-soft: #eff6ff;
       --primary-fg: #ffffff;
       --link: #1d4ed8;
-      --accent: #0284c7;
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -30,7 +29,6 @@
         --primary-soft: #1e3a5f;
         --primary-fg: #ffffff;
         --link: #60a5fa;
-        --accent: #38bdf8;
       }
     }
     * { box-sizing: border-box; }
@@ -74,6 +72,7 @@
     .playing { border-color: var(--primary) !important; box-shadow: 0 0 0 2px var(--primary); }
     .ja { font-size: 16px; font-weight: 800; line-height: 1.35; }
     .hira { font-size: 13px; font-weight: 600; color: var(--primary); margin-top: 2px; }
+    .ko-mean { font-size: 13px; font-weight: 600; color: var(--text); margin-top: 4px; }
     .meta { font-size: 12px; color: var(--muted); margin-top: 3px; }
     .actions { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; flex-shrink: 0; }
     .pill { font-size: 12px; font-weight: 600; padding: 4px 9px; border-radius: 7px; background: var(--surface); }
@@ -92,16 +91,18 @@
       color: var(--text); border: 1px solid var(--border);
     }
     .ref-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .dual-inputs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
+    .input-label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
     textarea {
-      width: 100%; min-height: 150px; padding: 12px; border-radius: 10px;
+      width: 100%; min-height: 150px; padding: 11px; border-radius: 10px;
       border: 1px solid var(--border); background: var(--bg); color: var(--text);
-      font-family: inherit; font-size: 14px; line-height: 1.6; resize: vertical; margin-top: 10px;
+      font-family: inherit; font-size: 13px; line-height: 1.6; resize: vertical;
     }
     .tool-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .primary-btn { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 700; }
     .line-card {
       background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px;
-      display: flex; flex-direction: column; gap: 8px; cursor: pointer;
+      display: flex; flex-direction: column; gap: 6px; cursor: pointer;
     }
     .line-card:hover { border-color: var(--primary); }
     .line-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
@@ -120,7 +121,7 @@
     .hidden { display: none; }
     @media (max-width: 600px) {
       body { padding: 12px 12px 36px; }
-      .grid { grid-template-columns: 1fr; }
+      .grid, .dual-inputs { grid-template-columns: 1fr; }
       .speed-group { margin-left: 0; width: 100%; }
     }
   </style>
@@ -135,10 +136,9 @@
     <header class="panel">
       <span class="song-pill">주술회전 2기 회옥·옥절 OP · キタニタツヤ</span>
       <h1>🎵 青のすみか (푸르름이 사는 곳) 일본어 학습</h1>
-      <p class="sub">저작권을 존중해 전체 가사 원문 대신 <strong>노래 핵심 어휘·발음·문법 해설</strong>과, 가사를 붙여넣어 1줄씩 듣고 해석할 수 있는 <strong>셀프 쉐도잉 연습장</strong>을 제공합니다.</p>
+      <p class="sub">핵심 어휘·문법·테마 쉐도잉 문장을 클릭해 발음을 익히고, 두 번째 탭에서 <strong>일본어 가사 + 한국어 해석</strong>을 붙여넣어 나만의 전체 가사 오디오 학습장으로 활용할 수 있습니다.</p>
       <div class="link-row">
         <a class="ref-btn" href="https://www.youtube.com/results?search_query=%E3%82%AD%E3%82%BF%E3%83%8B%E3%82%BF%E3%83%84%E3%83%A4+%E9%9D%92%E3%81%AE%E3%81%99%E3%81%BF%E3%81%8B" target="_blank" rel="noopener noreferrer">▶ 유튜브 공식 MV 찾기 ↗</a>
-        <a class="ref-btn" href="https://www.uta-net.com/search/?Keyword=%E9%9D%92%E3%81%AE%E3%81%99%E3%81%BF%E3%81%8B" target="_blank" rel="noopener noreferrer">📝 Uta-Net 일본어 원문 가사 보기 ↗</a>
       </div>
       <div class="controls">
         <button id="toggle-hira" class="active" type="button">히라가나 같이 보기: ON</button>
@@ -151,8 +151,8 @@
     </header>
 
     <nav class="tabs">
-      <button data-tab="vocab" class="tab-btn active" type="button">🎧 青のすみか 핵심 단어·문법</button>
-      <button data-tab="studio" class="tab-btn" type="button">✍️ 내 가사 붙여넣기 연습장</button>
+      <button data-tab="vocab" class="tab-btn active" type="button">🎧 핵심 학습 (단어·문법·쉐도잉)</button>
+      <button data-tab="studio" class="tab-btn" type="button">✍️ 전체 가사·해석 발음 연습장</button>
     </nav>
 
     <div id="tab-vocab" class="stack" style="margin-top:0;gap:16px;">
@@ -162,13 +162,13 @@
         <div id="sec-theme" class="grid"></div>
         <div class="tip-box">
           💡 <strong>제목 해설 — 青のすみか (아오노 스미카):</strong><br/>
-          <strong>青(あお)</strong>는 '파란색'뿐 아니라 일본어에서 <strong>'청춘(青春)·푸르름'</strong>을 상징합니다. <strong>すみか(住処)</strong>는 '사는 곳·거처'라는 뜻으로, 즉 <em>"우리의 청춘(푸르름)이 머무는 곳"</em>이라는 깊은 뉘앙스를 담고 있어요!
+          <strong>青(あお)</strong>는 '파란색'뿐 아니라 일본어에서 <strong>'청춘(青春)·푸르름'</strong>을 상징합니다. <strong>すみか(住処)</strong>는 '사는 곳·거처'라는 뜻으로, <em>"우리의 청춘(푸르름)이 머무는 곳"</em>이라는 깊은 뉘앙스를 담고 있어요!
         </div>
       </section>
 
       <section class="panel">
         <h2>② 감정·기억·시간 어휘 6개</h2>
-        <p class="sub">주술회전 2기(고죠·게토의 청춘과 이별)의 감정을 담은 핵심 단어들입니다.</p>
+        <p class="sub">주술회전 2기(청춘과 이별)의 감정을 담은 핵심 단어들입니다.</p>
         <div id="sec-emotion" class="grid"></div>
       </section>
 
@@ -179,7 +179,17 @@
       </section>
 
       <section class="panel">
-        <h2>④ 애니 원어 시청으로 이어지는 필수 문법 포인트 4선</h2>
+        <h2>④ 청춘·이별 테마 실전 쉐도잉 8문장 (발음 + 해석 + 연속 듣기)</h2>
+        <p class="sub">『青のすみか』의 핵심 어휘와 문법으로 만든 <strong>오리지널 연습 문장</strong>입니다. 실제 원곡 가사를 듣기 전 귀와 입을 먼저 트여 보세요!</p>
+        <div class="tool-row">
+          <button id="play-shadowing" class="primary-btn" type="button">▶ 8문장 전체 연속 듣기</button>
+          <button id="stop-shadowing" type="button">⏹ 정지</button>
+        </div>
+        <div id="sec-shadowing" class="stack"></div>
+      </section>
+
+      <section class="panel">
+        <h2>⑤ 애니 원어 시청 필수 문법 포인트 4선</h2>
         <p class="sub">듀오링고의 정중체(〜ます)와 달리, 노래·애니는 <strong>보통체(반말)</strong>와 <strong>줄임말</strong>이 핵심입니다!</p>
         <div id="sec-grammar" class="stack"></div>
       </section>
@@ -193,11 +203,20 @@
 
     <div id="tab-studio" class="hidden">
       <section class="panel">
-        <h2>✍️ 나만의 가사 붙여넣기 발음·해석 연습장</h2>
-        <p class="sub">위 <strong>Uta-Net</strong>이나 음원 앱에서 일본어 가사를 복사해 아래에 붙여넣으세요. 내 기기 브라우저에만 저장되며, 한 줄씩 클릭해 <strong>0.7x 천천히 발음 듣기 + 파파고 해석</strong>을 바로 할 수 있습니다!</p>
-        <textarea id="lyrics-input" placeholder="여기에 일본어 가사를 줄바꿈해서 붙여넣으세요...&#10;예시:&#10;青のすみか&#10;夏の匂いがした"></textarea>
+        <h2>✍️ 전체 가사 + 한국어 해석 발음 연습장 (내 기기 전용)</h2>
+        <p class="sub">저작권 보호를 위해 원곡 전체 가사는 기본 수록되지 않습니다. 가지고 계신 <strong>일본어 가사</strong>와 <strong>한국어 해석</strong>을 줄을 맞춰 붙여넣으면, <strong>줄별 발음 듣기 + 해석 보기 + 전체 연속 재생</strong> 카드로 자동 변환되어 내 기기에 저장됩니다!</p>
+        <div class="dual-inputs">
+          <div>
+            <label class="input-label" for="lyrics-ja">① 일본어 가사 (줄바꿈 기준)</label>
+            <textarea id="lyrics-ja" placeholder="일본어 가사를 여기에 붙여넣으세요...&#10;예시:&#10;青のすみか&#10;眩しい夏の光"></textarea>
+          </div>
+          <div>
+            <label class="input-label" for="lyrics-ko">② 한국어 해석 (선택 · 줄 수 맞춰 붙여넣기)</label>
+            <textarea id="lyrics-ko" placeholder="한국어 해석이 있으면 여기에 붙여넣으세요...&#10;예시:&#10;푸르름이 사는 곳&#10;눈부신 여름의 빛"></textarea>
+          </div>
+        </div>
         <div class="tool-row">
-          <button id="build-lines" class="primary-btn" type="button">🔊 한 줄씩 발음 카드로 만들기</button>
+          <button id="build-lines" class="primary-btn" type="button">🔊 가사+해석 발음 카드 만들기</button>
           <button id="play-all" type="button">▶ 전체 연속 듣기</button>
           <button id="stop-all" type="button">⏹ 정지</button>
           <button id="clear-lines" type="button">🗑️ 지우기</button>
@@ -237,6 +256,17 @@
       { ja: "探す", hira: "さがす", ko: "사가스", mean: "찾다" }
     ];
 
+    const SHADOWING_LINES = [
+      { ja: "眩しい夏の光が、今も心に残ってる。", hira: "まぶしい なつの ひかりが、いまも こころに のこってる。", ko: "마부시이 나츠노 히카리가, 이마모 코코로니 노콧테루", mean: "눈부신 여름의 빛이, 지금도 마음에 남아 있어." },
+      { ja: "あの日の夏の匂いを、ずっと忘れない。", hira: "あのひの なつの においを、ずっと わすれない。", ko: "아노히노 나츠노 니오이오, 즛토 와스레나이", mean: "그날 여름의 향기를, 계속 잊지 않을 거야." },
+      { ja: "隣で笑っていた君の笑顔を、まだ探してる。", hira: "となりで わらっていた きみの えがおを、まだ さがしてる。", ko: "토나리데 와랏테이타 키미노 에가오오, 마다 사가시테루", mean: "곁에서 웃고 있던 너의 미소를, 아직도 찾고 있어." },
+      { ja: "永遠なんてないって、本当は知っていたのに。", hira: "えいえん なんて ないって、ほんとうは しっていたのに。", ko: "에이엔 난테 나잇테, 혼토우와 싯테이타노니", mean: "영원 따윈 없다는 걸, 사실은 알고 있었는데도." },
+      { ja: "伝えたい言葉は、もう二度と届かない。", hira: "つたえたい ことばは、もう にどと とどかない。", ko: "츠타에타이 코토바와, 모우 니도토 토도카나이", mean: "전하고 싶은 말은, 이제 두 번 다시 닿지 않아." },
+      { ja: "季節が変わっても、青い記憶は色褪せない。", hira: "きせつが かわっても、あおい きおくは いろあせない。", ko: "키세츠가 카왓테모, 아오이 키오쿠와 이로아세나이", mean: "계절이 변해도, 푸르른 기억은 빛바래지 않아." },
+      { ja: "さよならも言えないまま、あの夏は消えていった。", hira: "さよならも いえないまま、あの なつは きえていった。", ko: "사요나라모 이에나이마마, 아노 나츠와 키에테잇타", mean: "작별 인사도 못한 채, 그 여름은 사라져 갔어." },
+      { ja: "涙の向こうに、僕らの青のすみかがある。", hira: "なみだの むこうに、ぼくらの あおの すみかが ある。", ko: "나미다노 무코우니, 보쿠라노 아오노 스미카가 아루", mean: "눈물 너머에, 우리의 푸르름이 사는 곳이 있어." }
+    ];
+
     const GRAMMAR_POINTS = [
       {
         label: "문법 ① 보통체 부정 「〜ない」 (~하지 않아)",
@@ -271,13 +301,14 @@
       { q: "Q4. '여름의 향기 / 웃는 얼굴 / 영원'을 일본어로?", aJa: "夏の匂い、笑顔、永遠", aHira: "なつのにおい / えがお / えいえん", aKo: "나츠노 니오이 / 에가오 / 에이엔" }
     ];
 
-    const STUDIO_KEY = "japan_study_lyrics_v1";
+    const STUDIO_JA_KEY = "japan_study_lyrics_ja_v2";
+    const STUDIO_KO_KEY = "japan_study_lyrics_ko_v2";
     const MEMO_KEY = "japan_study_lyrics_memo_v1";
     let showHira = true;
     let speechRate = 1.0;
     let jaVoice = null;
     let activeEl = null;
-    let isPlayingAll = false;
+    let playToken = 0;
 
     function initVoices() {
       const badge = document.getElementById("voice-badge");
@@ -294,6 +325,12 @@
       window.speechSynthesis.onvoiceschanged = initVoices;
     } else {
       initVoices();
+    }
+
+    function stopPlayback() {
+      playToken++;
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      if (activeEl) { activeEl.classList.remove("playing"); activeEl = null; }
     }
 
     function speak(text, el, onDone) {
@@ -316,6 +353,22 @@
       }
     }
 
+    function playSequence(selector) {
+      const cards = Array.from(document.querySelectorAll(selector));
+      if (!cards.length) return;
+      const myToken = ++playToken;
+      let idx = 0;
+      function next() {
+        if (myToken !== playToken || idx >= cards.length) return;
+        const card = cards[idx++];
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+        speak(card.dataset.text, card, () => {
+          if (myToken === playToken) setTimeout(next, 350);
+        });
+      }
+      next();
+    }
+
     function papagoLink(text, label) {
       const a = document.createElement("a");
       a.className = "ext-link";
@@ -333,7 +386,7 @@
       items.forEach(item => {
         const card = document.createElement("div");
         card.className = "card";
-        card.addEventListener("click", () => { isPlayingAll = false; speak(item.ja, card); });
+        card.addEventListener("click", () => { playToken++; speak(item.ja, card); });
         const left = document.createElement("div");
         left.innerHTML = `
           <div class="ja">${item.ja}</div>
@@ -356,12 +409,37 @@
       renderGrid("sec-emotion", EMOTION_WORDS);
       renderGrid("sec-verbs", VERB_WORDS);
 
+      const sEl = document.getElementById("sec-shadowing");
+      sEl.innerHTML = "";
+      SHADOWING_LINES.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "card shadow-card";
+        card.dataset.text = item.ja;
+        card.addEventListener("click", () => { playToken++; speak(item.ja, card); });
+        const left = document.createElement("div");
+        left.innerHTML = `
+          <div style="font-size:11px;font-weight:800;color:var(--muted);">LINE ${String(idx + 1).padStart(2, "0")}</div>
+          <div class="ja" style="margin-top:2px;">${item.ja}</div>
+          ${showHira ? `<div class="hira">${item.hira}</div>` : ""}
+          <div class="ko-mean">${item.mean}</div>
+          <div class="meta">🔊 ${item.ko}</div>
+        `;
+        const right = document.createElement("div");
+        right.className = "actions";
+        const pill = document.createElement("span");
+        pill.className = "pill";
+        pill.textContent = "🔊 재생";
+        right.append(pill, papagoLink(item.ja));
+        card.append(left, right);
+        sEl.appendChild(card);
+      });
+
       const gEl = document.getElementById("sec-grammar");
       gEl.innerHTML = "";
       GRAMMAR_POINTS.forEach(item => {
         const card = document.createElement("div");
         card.className = "card";
-        card.addEventListener("click", () => { isPlayingAll = false; speak(item.ja, card); });
+        card.addEventListener("click", () => { playToken++; speak(item.ja, card); });
         const left = document.createElement("div");
         left.innerHTML = `
           <div style="font-size:12px;font-weight:700;color:var(--muted);">${item.label}</div>
@@ -394,7 +472,7 @@
         btn.textContent = "정답 & 발음 보기";
         const ans = document.createElement("div");
         ans.className = "quiz-ans hidden";
-        ans.addEventListener("click", () => { isPlayingAll = false; speak(item.aJa, ans); });
+        ans.addEventListener("click", () => { playToken++; speak(item.aJa, ans); });
         ans.innerHTML = `
           <div>
             <div style="font-size:14px;font-weight:800;">${item.aJa}</div>
@@ -416,31 +494,43 @@
     }
 
     function renderStudioLines() {
-      const raw = document.getElementById("lyrics-input").value;
-      localStorage.setItem(STUDIO_KEY, raw);
-      const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const rawJa = document.getElementById("lyrics-ja").value;
+      const rawKo = document.getElementById("lyrics-ko").value;
+      localStorage.setItem(STUDIO_JA_KEY, rawJa);
+      localStorage.setItem(STUDIO_KO_KEY, rawKo);
+      const jaLines = rawJa.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const koLines = rawKo.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
       const memos = JSON.parse(localStorage.getItem(MEMO_KEY) || "{}");
       const container = document.getElementById("custom-lines");
       container.innerHTML = "";
-      if (!lines.length) {
-        container.innerHTML = `<p class="sub" style="margin-top:6px;">위 입력창에 가사를 붙여넣고 <strong>한 줄씩 발음 카드로 만들기</strong>를 눌러보세요!</p>`;
+      if (!jaLines.length) {
+        container.innerHTML = `<p class="sub" style="margin-top:6px;">위 입력창에 일본어 가사(와 선택적으로 한국어 해석)를 붙여넣고 <strong>가사+해석 발음 카드 만들기</strong>를 눌러보세요!</p>`;
         return;
       }
-      lines.forEach((line, idx) => {
+      jaLines.forEach((line, idx) => {
         const card = document.createElement("div");
         card.className = "line-card";
         card.dataset.text = line;
-        card.addEventListener("click", () => { isPlayingAll = false; speak(line, card); });
+        card.addEventListener("click", () => { playToken++; speak(line, card); });
 
         const top = document.createElement("div");
         top.className = "line-top";
         const num = document.createElement("span");
         num.className = "line-num";
         num.textContent = String(idx + 1).padStart(2, "0");
+
+        const body = document.createElement("div");
+        body.style.flex = "1";
         const textEl = document.createElement("div");
         textEl.className = "ja";
-        textEl.style.flex = "1";
         textEl.textContent = line;
+        body.appendChild(textEl);
+        if (koLines[idx]) {
+          const koEl = document.createElement("div");
+          koEl.className = "ko-mean";
+          koEl.textContent = koLines[idx];
+          body.appendChild(koEl);
+        }
 
         const actions = document.createElement("div");
         actions.className = "actions";
@@ -448,12 +538,12 @@
         pill.className = "pill";
         pill.textContent = "🔊 듣기";
         actions.append(pill, papagoLink(line, "파파고 해석 ↗"));
-        top.append(num, textEl, actions);
+        top.append(num, body, actions);
 
         const memo = document.createElement("input");
         memo.type = "text";
         memo.className = "memo-input";
-        memo.placeholder = "내 해석 / 발음 메모 적기 (자동 저장)...";
+        memo.placeholder = "발음 / 단어 메모 적기 (자동 저장)...";
         memo.value = memos[line] || "";
         memo.addEventListener("click", e => e.stopPropagation());
         memo.addEventListener("input", () => {
@@ -465,22 +555,6 @@
         card.append(top, memo);
         container.appendChild(card);
       });
-    }
-
-    function playAllLines() {
-      const cards = Array.from(document.querySelectorAll("#custom-lines .line-card"));
-      if (!cards.length) return;
-      isPlayingAll = true;
-      let idx = 0;
-      function next() {
-        if (!isPlayingAll || idx >= cards.length) { isPlayingAll = false; return; }
-        const card = cards[idx++];
-        card.scrollIntoView({ behavior: "smooth", block: "center" });
-        speak(card.dataset.text, card, () => {
-          if (isPlayingAll) setTimeout(next, 350);
-        });
-      }
-      next();
     }
 
     document.querySelectorAll(".tab-btn").forEach(btn => {
@@ -506,25 +580,25 @@
       });
     });
 
+    document.getElementById("play-shadowing").addEventListener("click", () => playSequence("#sec-shadowing .shadow-card"));
+    document.getElementById("stop-shadowing").addEventListener("click", stopPlayback);
     document.getElementById("build-lines").addEventListener("click", renderStudioLines);
-    document.getElementById("play-all").addEventListener("click", playAllLines);
-    document.getElementById("stop-all").addEventListener("click", () => {
-      isPlayingAll = false;
-      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-      if (activeEl) activeEl.classList.remove("playing");
-    });
+    document.getElementById("play-all").addEventListener("click", () => playSequence("#custom-lines .line-card"));
+    document.getElementById("stop-all").addEventListener("click", stopPlayback);
     document.getElementById("clear-lines").addEventListener("click", () => {
-      isPlayingAll = false;
-      document.getElementById("lyrics-input").value = "";
-      localStorage.removeItem(STUDIO_KEY);
+      stopPlayback();
+      document.getElementById("lyrics-ja").value = "";
+      document.getElementById("lyrics-ko").value = "";
+      localStorage.removeItem(STUDIO_JA_KEY);
+      localStorage.removeItem(STUDIO_KO_KEY);
       renderStudioLines();
     });
 
-    const savedLyrics = localStorage.getItem(STUDIO_KEY);
-    if (savedLyrics) {
-      document.getElementById("lyrics-input").value = savedLyrics;
-      renderStudioLines();
-    }
+    const savedJa = localStorage.getItem(STUDIO_JA_KEY) || localStorage.getItem("japan_study_lyrics_v1");
+    const savedKo = localStorage.getItem(STUDIO_KO_KEY);
+    if (savedJa) document.getElementById("lyrics-ja").value = savedJa;
+    if (savedKo) document.getElementById("lyrics-ko").value = savedKo;
+    if (savedJa) renderStudioLines();
     renderVocab();
   </script>
 </body>
